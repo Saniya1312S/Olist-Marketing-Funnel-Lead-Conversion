@@ -15,7 +15,7 @@
 | Data sources | Kaggle "Marketing Funnel by Olist": leads table and closed deals table |
 | Success criteria | (1) Numbers reconcile across Python, SQL and Excel. (2) A manager can answer "which channel converts best?" in under one minute from the dashboard. (3) Recommendations have an owner and a measure. |
 | Assumptions | A lead with no deal record is "not converted". Dates are in one time zone. |
-| Constraints | No cost data, no stage-by-stage tracking, deal recording starts Dec 2017 |
+| Constraints | No cost data, no stage-by-stage tracking; the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner |
 
 ## 2. Functional requirements (FRD-lite)
 

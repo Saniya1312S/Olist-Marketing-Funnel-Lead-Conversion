@@ -41,7 +41,7 @@ Every closed deal matches exactly one lead (`mql_id`). First contact runs from J
 
 **Data quality (nothing deleted):** 60 blank origins (kept as `not_provided`), 21% of deals missing behaviour profile, about 92% of questionnaire fields blank, declared revenue 0 for 95% of deals, 1 deal won before first contact (excluded from days-to-close only).
 
-**The most important data fact:** the first deal in the data is won in **December 2017**. Leads from Jun-Dec 2017 convert at only 3% against 13% from Jan 2018, because deal recording is incomplete in 2017, not because the business was worse. **Jan-May 2018 is the fair benchmark period.**
+**The most important data pattern:** the first deal in the data is won in **December 2017** (5 Dec 2017). Leads from Jun-Dec 2017 convert at only 3% against 13% from Jan 2018: the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner. **Jan-May 2018 is the fair benchmark period.**
 
 ## 3. Methodology
 1. **Check and clean** the two tables in Python and SQL: duplicates, blanks, date order, join integrity.
@@ -68,11 +68,11 @@ Every closed deal matches exactly one lead (`mql_id`). First contact runs from J
 ![Volume vs value](documents/images/chart5_volume_vs_value.png)
 
 **Two traps in this data (strong interview points)**
-- *Recording-start trap:* early months look weak because deals were only logged from Dec 2017.
+- *Recording-start trap:* early months look weak because the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner.
 - *Same trap, other metric:* Jun-Nov 2017 leads appear only if they closed late (median 216 days), which inflates the average sales cycle. I report both the all-months and fair-period views.
 
 ## 5. Dashboards
-**Excel dashboard** (`excel/Olist_Funnel_Dashboard.xlsx`): 8 KPI cards, 6 charts, 6 PivotTables, an Insights sheet (11 findings) and a Checks sheet (18 tests, all pass). All figures are live formulas.
+**Excel dashboard** (`excel/Olist_Funnel_Dashboard.xlsx`): 6 PivotTables, 6 charts, 8 KPI cards as formulas (496 formula cells across the workbook), an Insights sheet (11 findings) and a Checks sheet (18 tests, all pass).
 
 ![Excel dashboard](excel/dashboard_screenshot.png)
 
@@ -85,7 +85,7 @@ To host it free, enable GitHub Pages (Settings > Pages > main branch) and the pa
 **Power BI:** not built yet; a step-by-step guide with DAX is in [`powerbi/POWERBI_BUILD_GUIDE.md`](powerbi/POWERBI_BUILD_GUIDE.md).
 
 ## 6. SQL Analysis
-Run in order `01` to `05` (MySQL 8). Tested end to end on a real database; every result is saved in `data/query_results/`.
+The `sql/` scripts are written for MySQL 8 (run in order `01` to `05`), while Notebook 1 (`python/Olist_Funnel_Analysis_Colab.ipynb`) runs equivalent queries in SQLite inside Colab. Tested end to end on a real database; every result is saved in `data/query_results/`.
 
 | File | Purpose |
 |---|---|

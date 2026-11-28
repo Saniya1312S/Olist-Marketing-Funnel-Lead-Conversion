@@ -1,7 +1,7 @@
 # 06. Interview Preparation and Resume Points
 
 ## 30-second version
-> "Only about 1 in 10 interested businesses signs up with Olist. I analysed 8,000 leads and found that search brings about half the leads and over half the sign-ups, while social and email bring volume but convert much less. I also found two traps in the data: early months look weak only because deal recording started in December 2017, and that same effect inflates the sales-cycle length. My advice: protect search, review social and email quality, and fix lead-source tracking."
+> "Only about 1 in 10 interested businesses signs up with Olist. I analysed 8,000 leads and found that search brings about half the leads and over half the sign-ups, while social and email bring volume but convert much less. I also found two traps in the data: early months look weak because the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner, and that same effect inflates the sales-cycle length. My advice: protect search, review social and email quality, and fix lead-source tracking."
 
 ## 2-minute version
 1. **Context:** Olist is a Brazilian company that helps small businesses sell on marketplaces. It grows by signing up sellers from marketing leads.
@@ -9,14 +9,14 @@
 3. **Data:** Two Kaggle tables, 8,000 leads and 842 closed deals, joined on `mql_id`.
 4. **What I did:** Cleaned in Python without deleting rows, answered business questions in SQL (CTEs, window functions, a recursive CTE), built an Excel dashboard with PivotTables and an 18-test Checks sheet, built an interactive filter dashboard, and tested findings with chi-square, confidence intervals and Mann-Whitney.
 5. **Findings:** Overall 10.5%, fair period 13.0%. Search about 12% (14.7% fair), social 5.6%, email 3.0%. Median 14 days, average 48.5. 14.5% of leads have no known source, and they convert well.
-6. **Traps I found:** (a) Jun-Dec 2017 shows 3% only because recording starts in Dec 2017. (b) The same effect inflates days to close: fair-period median is 12.5 and 13% (not 18%) take over 90 days.
+6. **Traps I found:** (a) Jun-Dec 2017 shows 3% because the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner. (b) The same effect inflates days to close: fair-period median is 12.5 and 13% (not 18%) take over 90 days.
 7. **Recommendations:** Review social and email quality before adding budget; keep investing in search after checking paid-search cost; fix source tracking; follow up near day 30.
 8. **Limits:** No cost data, only two funnel stages, patterns not causes.
 
 ## Likely questions and model answers
 
 **Q1. Why Jan-May 2018 as the comparison period?**
-Deal recording starts in December 2017, so Jun-Nov 2017 leads can only show a few of their deals. Early months look weak for a data reason. Jan-May 2018 is where recording is complete.
+The data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner, so Jun-Nov 2017 leads can only show a few of their deals. Early months look weak for a data reason. Jan-May 2018 is where recording is complete.
 
 **Q2. Why median, not average, for days to close?**
 A few very slow deals pull the average up (skew 2.29). The median shows the typical deal. I report both, plus the share over 90 days.
