@@ -4,7 +4,7 @@
 
 | ID | Risk | Likelihood | Impact | Mitigation in this project |
 |---|---|---|---|---|
-| R1 | Early months look weak only because deal recording starts Dec 2017 | High | High | Use Jan-May 2018 as the comparable period. Warning shown on dashboard. |
+| R1 | Early months look weak because the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner | High | High | Use Jan-May 2018 as the comparable period. Warning shown on dashboard. |
 | R2 | Recent leads have not had time to close (right-censoring), so conversion and cycle length are understated | High | Medium | Same-window cohort curve (`sql/05` A5). State the limit openly. |
 | R9 | Days to close for all months is inflated: Jun-Nov 2017 leads only appear if they closed late (median 216 days) | High | Medium | Report both views. Use Jan-May 2018 (median 12.5, 13.2% over 90 days) for planning (`sql/05` A4). |
 | R10 | May 2018 conversion dip (10.0% vs 13.4% expected) has an unknown cause | Medium | Medium | Not explained by channel mix. Raised as a question for the data owner. |

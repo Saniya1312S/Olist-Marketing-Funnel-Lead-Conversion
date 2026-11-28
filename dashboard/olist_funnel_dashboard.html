@@ -73,7 +73,7 @@ function draw(){
   ["Median days",n?med(s.days).toFixed(1):"n/a","typical deal"],["Average days",n?mean(s.days).toFixed(1):"n/a","pulled up by slow deals"],["Closed in 30 days",pc(w30,n),"share of closed deals"],["Over 90 days",pc(o90,n),"slow-deal share"]];
  $("kp").innerHTML=K.map(k=>`<div class="k"><small>${k[0]}</small><strong>${k[1]}</strong><em>${k[2]}</em></div>`).join("");
  const unk=[O.indexOf("unknown"),O.indexOf("not_provided")],u=stats(new Set(unk),P);
- $("nt").innerHTML=(P!=="fair"?"<b>Read with care:</b> deal recording starts in Dec 2017, so Jun-Dec 2017 leads look weak (3% vs 13%) and their few deals look very slow. Switch to <b>Jan-May 2018</b> for the fair view. ":"")+`Unknown or blank source: <b>${pc(u.leads,all.leads)}</b> of leads in this period, converting at <b>${pc(u.deals,u.leads)}</b>.`;
+ $("nt").innerHTML=(P!=="fair"?"<b>Read with care:</b> the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner, so Jun-Dec 2017 leads look weak (3% vs 13%) and their few deals look very slow. Switch to <b>Jan-May 2018</b> for the fair view. ":"")+`Unknown or blank source: <b>${pc(u.leads,all.leads)}</b> of leads in this period, converting at <b>${pc(u.deals,u.leads)}</b>.`;
  const cr=O.map((o,i)=>{const x=stats(new Set([i]),P);return{label:o,v:x.leads?100*x.deals/x.leads:0,t:(x.leads?(100*x.deals/x.leads).toFixed(1)+"%":"n/a")+" ("+f0(x.leads)+" leads)",on:S.has(i)}});
  bars("c1",cr,{ref:all.leads?100*all.deals/all.leads:0,refl:"avg "+pc(all.deals,all.leads)});
  // monthly combo
