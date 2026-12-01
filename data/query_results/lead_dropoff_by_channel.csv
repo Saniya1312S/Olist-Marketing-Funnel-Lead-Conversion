@@ -1,0 +1,12 @@
+origin,leads,deals,lost_leads,share_of_all_lost_leads_pct
+organic_search,2296,271,2025,28.29
+paid_search,1586,195,1391,19.43
+social,1350,75,1275,17.81
+unknown,1099,179,920,12.85
+email,493,15,478,6.68
+direct_traffic,499,56,443,6.19
+referral,284,24,260,3.63
+other,150,4,146,2.04
+display,118,6,112,1.56
+other_publicities,65,3,62,0.87
+not_provided,60,14,46,0.64

@@ -1,36 +1,50 @@
 # Changes Log — Business Analyst Upgrade (`Olist-Marketing-Funnel-Lead-Conversion`)
 
-## 1. What Was Changed
-
-### Phase 0 Accuracy Fixes
-- **December 2017 recording wording:** Updated `README.md`, `dashboard/olist_funnel_dashboard.html`, `docs/04_risk_register_and_stakeholder_matrix.md`, `docs/06_interview_prep_and_resume.md`, and new `docs/` files to state: *"the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner"*.
-- **SQL dialect clarity:** Clarified in `README.md` that `sql/` scripts run in MySQL 8 while Notebook 1 runs equivalent queries in SQLite in Colab.
-- **Excel & Power BI honesty:** Preserved the 6 native PivotTables and 6 charts in `excel/Olist_Funnel_Dashboard.xlsx` (now 12 sheets total after adding `Action_Matrix`, `Impact_Calculator`, and `WBR_View`) and kept `"Power BI: not built yet"`.
-- **v1 Report scope:** Kept explicit note that `documents/Olist_Funnel_Project_Report.*` covers v1 findings 1–8 while fair-period days-to-close and May 2018 analysis live in README, Notebook 2, and `docs/`.
-
-### Business Analyst Upgrade (Sections 4, 5, 7B)
-- **`README.md`:** Restructured with Table of Contents, 5-line Executive Summary, Mermaid Business Problem Tree, Top 6 findings in `Insight / So what / Action / Confidence` format, Impact & Timeline table, honest limitations, and verified links. Moved chi-square, Cramér's V, Wilson CIs, Mann-Whitney U, and Kruskal-Wallis tables to [`docs/statistical_appendix.md`](docs/statistical_appendix.md).
-- **`python/04_build_olist_impact_data.py`:** Generated `data/query_results/channel_action_time_to_result.csv` (Signature Feature: Channel Action Matrix + Time-to-Result percentiles), `recommendations_impact_summary.csv` (25% / 50% / 75% gap-closure estimates on `Jan-May 2018`), and `wbr_metrics_baseline.csv`.
-- **`python/05_extend_olist_excel.py` & `excel/Olist_Funnel_Dashboard.xlsx`:** Extended the existing workbook via Excel COM (preserving all 6 PivotTables and 6 charts) to add `Action_Matrix`, `Impact_Calculator` (Low/Base/High dropdown), `WBR_View`, and 4 new automated tests on `Checks` (now 22 tests total).
-- **`python/verify_numbers.py`:** Added automated verification script recomputing 32 headline numbers from `data/cleaned/lead_master.csv` (`32/32 PASS`).
-- **`docs/`:** Added `00_executive_narrative.md`, `08_recommendation_impact_plan.md`, `09_metrics_and_wbr_view.md`, `10_assumptions_and_decision_log.md`, `statistical_appendix.md`, and `interview_kit.md`; updated `01`–`07` for consistency.
-- **`powerbi/POWERBI_BUILD_GUIDE.md`:** Expanded with full 4-table Data Model, DAX measures, and 4-page specs (including Recommendations & Impact and WBR View) while keeping `"not built yet"`.
+## 1. GitHub About & Topics (Paste in Repo Settings)
+- **About:** `Marketing funnel and lead drop-off analytics on 8,000 Olist seller leads using MySQL 8, Python, Excel (6 native PivotTables), and an interactive HTML dashboard.`
+- **Topics:** `business-analytics`, `marketing-funnel`, `sql-pipeline`, `excel-dashboard`, `lead-conversion`
 
 ---
 
-## 2. Number Mismatches / Verification Notes
-- All 32 headline metrics in `README.md` pass verification against `data/cleaned/lead_master.csv` (`32/32 PASS`).
-- **Impact rounding note:** The earlier README rounded `social + email` targets to `8% / 10% / 12%` (`32 / 60 / 88` extra deals). Exact `25% / 50% / 75%` gap closure from `5.72%` toward Search (`14.74%`) produces `7.98% / 10.23% / 12.48%` (`31.5 / 63.0 / 94.5` deals, rounded `32 / 63 / 95`). Both are documented transparently in `08_recommendation_impact_plan.md` and `README.md`.
+## 2. Corrections & Verification Table
+
+| Item | File | Old Text / Value | New Text / Value | Why |
+|---|---|---|---|---|
+| **Retention wording check** | All `.md`, `.html`, `.py`, `.sql`, `.ipynb`, `.xlsx` | Checked all files | **Checked, no change (`0` occurrences of seller-retention misuse found)** | Data has leads & deals only, no seller retention |
+| **R1 vs R4 identical numbers (`31.5 / 63.0 / 94.5`)** | `README.md`, `08_recommendation_impact_plan.md`, `Excel` `Impact_Calculator` | Showed `31.5 / 63.0 / 94.5` for both | **Checked, kept & explained coincidence**; R4 labelled **"speed only: deals closed sooner, not extra deals"** | `1,398 x 9.014% gap = 126.0`, matching `126` fair deals in `31–90`d; never add R4 to R1 |
+| **Non-additive recommendations** | `README.md`, `08_recommendation_impact_plan.md` | No combined total | Added explicit `"estimates overlap and must not be added"` | Prevents double-counting across R1, R3, R4 |
+| **Public wording & title** | `README.md`, `00`, `06`, `interview_kit.md`, HTML, Notebooks, Excel | Contained company-specific framing & LP labels | Renamed to `"From Clicks to Customers: Funnel Conversion and Lead Drop-off Analytics"` + `"Decision this supports: ..."` and removed company-specific labels | Public portfolio alignment |
+| **Dec 2017 recording wording** | `README.md`, `olist_funnel_dashboard.html`, `docs/` | `"deal recording starts Dec 2017"` | `"the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner"` | Phase 0 accuracy standard |
+| **Independent verification** | `python/verify_numbers.py` | Read `lead_master.csv` | Recomputes all `32` checks directly from `data/raw/*.csv`, naming source file on every `PASS`/`FAIL` | Independent source verification |
 
 ---
 
-## 3. What Could Not Be Fixed Autonomously
-- **Power BI `.pbix`:** No `.pbix` exists (`Power BI: not built yet`), and Power BI Desktop cannot be launched headlessly.
-- **Word/PDF Report (`documents/Olist_Funnel_Project_Report.*`):** Left untouched from v1 (covers findings 1–8); all new narrative, impact, WBR, and interview materials sit in `docs/` and `README.md`.
+## 3. What Was Added / Changed
+- **SQL ETL & Monitoring Pipeline (`sql/`):** Added [`sql/README.md`](sql/README.md) with Mermaid ETL flow + `06_setup.sql` through `15_data_health.sql` + `99_run_all.sql` (MySQL 8 syntax), plus [`python/06_run_sql_pipeline_sqlite.py`](python/06_run_sql_pipeline_sqlite.py) running equivalent checks locally in SQLite directly from `data/raw/*.csv` and saving `load_reconciliation.csv` (`4/4 PASS`), `pipeline_wbr_weekly.csv`, `pipeline_exceptions.csv`, `pipeline_data_health.csv`, `lead_dropoff_by_channel.csv`, and `lost_leads_aging.csv`.
+- **Excel (`excel/Olist_Funnel_Dashboard.xlsx` via Excel COM):** Preserved all `9` original sheets, `6` native PivotTables, and `6` charts while updating the Dashboard title and adding `Action_Matrix`, `Impact_Calculator`, `WBR_View`, `Exceptions`, `Pilot_Scorecard`, and `Lead_Dropoff`, plus `4` new `Checks` (`22/22 OK`, `ALL CHECKS PASS`).
+- **BA Docs (`docs/`):** Added `dive_deep_log.md`, `pilot_data_plan.md`, `11_metric_catalogue_and_roadmap.md`; updated `interview_kit.md` with 2-minute script, 3 STAR stories, 5 SQL Q&As, honest limitation, real-world analogy, and Tableau/QuickSight transferability note.
 
 ---
 
-## 4. What Saniya Must Do Manually
-1. **Verify extended Excel workbook visually:** Open `excel/Olist_Funnel_Dashboard.xlsx` after `05_extend_olist_excel.py` runs, check that all 22 `Checks` show `OK` (`ALL CHECKS PASS`), and optionally capture updated screenshots (`excel/dashboard_screenshot.png`).
-2. **Confirm pre-Dec 2017 & May 2018 data questions:** If presenting as a real case study, note openly that pre-Dec 2017 deal recording and the May 2018 dip require confirmation from the data owner, and paid-search scaling requires ad-spend / CAC data.
-3. **(Optional) Build Power BI Desktop file:** Follow [`powerbi/POWERBI_BUILD_GUIDE.md`](powerbi/POWERBI_BUILD_GUIDE.md) if you want a live `.pbix` and screenshots in `documents/images/`, then update README Section 7.
+## 4. Five Hand-Checkable Numbers
+
+| Number | Source File | One-Line Reproduction | Value |
+|---|---|---|---:|
+| Total MQLs | `data/raw/olist_marketing_qualified_leads_dataset.csv` | `python -c "import pandas as pd; print(len(pd.read_csv('data/raw/olist_marketing_qualified_leads_dataset.csv')))"` | `8,000` |
+| Closed deals | `data/raw/olist_closed_deals_dataset.csv` | `python -c "import pandas as pd; print(len(pd.read_csv('data/raw/olist_closed_deals_dataset.csv')))"` | `842` |
+| Fair-period MQLs (`Jan-May 2018`) | `data/raw/olist_marketing_qualified_leads_dataset.csv` | `python -c "import pandas as pd; d=pd.read_csv('data/raw/olist_marketing_qualified_leads_dataset.csv'); print((d.first_contact_date>='2018-01-01').sum())"` | `5,998` |
+| First recorded deal date | `data/raw/olist_closed_deals_dataset.csv` | `python -c "import pandas as pd; print(pd.read_csv('data/raw/olist_closed_deals_dataset.csv')['won_date'].min())"` | `2017-12-05` |
+| Fair `social` MQLs | `data/raw/olist_marketing_qualified_leads_dataset.csv` | `python -c "import pandas as pd; d=pd.read_csv('data/raw/olist_marketing_qualified_leads_dataset.csv'); print(((d.first_contact_date>='2018-01-01')&(d.origin=='social')).sum())"` | `1,051` |
+
+---
+
+## 5. What Could Not Be Fixed Autonomously
+- **Power BI `.pbix`:** No `.pbix` exists (`Power BI: not built yet`).
+- **Word/PDF Report (`documents/Olist_Funnel_Project_Report.*`):** Untouched from v1 (covers findings 1–8); needs manual re-export if updated to the new title `"From Clicks to Customers: Funnel Conversion and Lead Drop-off Analytics"`.
+
+---
+
+## 6. What Saniya Must Do Manually
+1. **Verify extended Excel workbook visually:** Open `excel/Olist_Funnel_Dashboard.xlsx`, confirm `22/22` `Checks` show `OK` (`ALL CHECKS PASS`), and optionally refresh `excel/dashboard_screenshot.png`.
+2. **Confirm pre-Dec 2017 & May 2018 data questions** with data owner, and link ad-spend / CAC data before scaling `paid_search`.
+3. **(Optional) Build Power BI Desktop file** using [`powerbi/POWERBI_BUILD_GUIDE.md`](powerbi/POWERBI_BUILD_GUIDE.md) and/or re-export `documents/Olist_Funnel_Project_Report.*` with the new title.

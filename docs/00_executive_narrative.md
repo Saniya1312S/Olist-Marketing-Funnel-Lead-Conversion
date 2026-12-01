@@ -1,6 +1,6 @@
 # 00. Executive Narrative — Olist Marketing Funnel & Lead Conversion
 
-> Learning project on a public Kaggle dataset (`8,000` leads, `842` closed deals), written in Amazon-style 1-page narrative format.
+> Learning project on a public Kaggle dataset (`8,000` leads, `842` closed deals), written as a 1-page operational narrative.
 
 Olist grows its marketplace by converting marketing qualified leads into active sellers, yet only `10.5%` of all leads (`842` of `8,000`) sign up while marketing spend and sales representative bandwidth remain constrained. Evaluating channels purely by raw lead count rewards high-volume sources that yield few sellers, and naive all-period reporting creates false conclusions about channel performance and sales-cycle duration. Leadership needs an accurate, bias-corrected view of which channels generate seller sign-ups, how fast deals close, and where tracking gaps hide high-converting demand.
 

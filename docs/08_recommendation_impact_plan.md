@@ -1,6 +1,8 @@
 # 08. Recommendation Impact and Timeline Plan
 
 > **Truth notice:** All projected impact figures below are **estimates based on stated assumptions**, computed by [`python/04_build_olist_impact_data.py`](../python/04_build_olist_impact_data.py) and stored in `data/query_results/recommendations_impact_summary.csv`. No cost data exists in the Kaggle dataset, so where a recommendation depends on ad spend or rep cost, this document states **"cost data needed"**.
+>
+> **Non-overlapping & R1/R4 coincidence note:** Recommendations **overlap and must not be added together**. `R1` (`social + email` gap closure) and `R4` (Day-30 speed acceleration) both yield `31.5 / 63.0 / 94.5` by coincidence (`1,398 leads x 9.014% gap = 126.0`, matching `126` fair deals in `31–90` days). `R4` measures **speed (deals closed sooner, not extra deals)** and must never be added to `R1` or any extra-deals total.
 
 ---
 
@@ -11,7 +13,7 @@
 | **R1** | Audit lead quality & follow-up on `social` + `email` before adding budget (Marketing + Sales Mgrs) | `80` deals / `1,398` leads (`5.72%`) vs Search `14.74%` | `+31.5` (`+4.0%`) / `+63.0` (`+8.1%`) / `+94.5` (`+12.1%`) extra deals, **estimate** *(also matches `32 / 60 / 88` at `8/10/12%`)* | `30` days (`70.6%` close <=30d) | `60–90` days | Cost data needed before changing ad spend |
 | **R2** | Protect Search share & check paid-search CAC before scaling (Marketing Mgr) | `430` deals / `2,918` leads (`14.74%`; `55.1%` of fair deals) | Protects core `55%` deal flow; scaling requires paid CAC vs organic baseline | `14–30` days (`13`d median) | `47–60` days (`P75` `47–49`d) | **Cost data needed** (paid search has ad spend) |
 | **R3** | Make lead-source capture mandatory to eliminate `unknown` + `not_provided` (Sales / BI Ops) | `861` fair leads (`14.4%`), `181` deals (`23.2%` of fair deals) | `45.2` / `90.5` / `135.8` deals properly attributed (`25/50/75%` gap cut), **estimate** | `14` days (form check) | `30` days | Engineering/CRM config only |
-| **R4** | Day-30 follow-up cadence & dedicated `wolf` / `90+` day track (Sales Mgr) | `126` fair deals in `31–90`d (`70.6%` <=30d); `wolf` `36`d median vs `13`d `cat` | `31.5 / 63.0 / 94.5` deals pulled inside 30d (`74.7% -> 82.8% <=30d`), **estimate** | `30` days | `60–90` days | Sales time cost needed for new win-rate lift |
+| **R4** | Day-30 follow-up cadence & dedicated `wolf` / `90+` day track (Sales Mgr) | `126` fair deals in `31–90`d (`70.6%` <=30d); `wolf` `36`d median vs `13`d `cat` | **Speed (deals closed sooner, NOT extra deals):** `31.5 / 63.0 / 94.5` deals pulled inside 30d (`74.7% -> 82.8% <=30d`), **estimate** | `30` days | `60–90` days | Sales time cost needed for new win-rate lift |
 | **R5–R7** | Fixed 30-day cohort tracking + May 2018 audit (R5), capture seller type/segment at MQL (R6), log SDR workload (R7) | May 2018 `10.0%` vs `13.4%` expected; `0%` pre-deal segment/rep-load tracking | Eliminates reporting distortion and unlocks stage-level & SDR conversion KPIs | `7–30` days | `30–60` days | BI/CRM instrumentation only |
 
 ---

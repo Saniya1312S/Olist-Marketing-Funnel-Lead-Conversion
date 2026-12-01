@@ -1,6 +1,6 @@
 # 06. Interview Preparation and Resume Points
 
-> Extended Amazon-style interview kit (STAR story, LPs, what went wrong): [`interview_kit.md`](interview_kit.md). Statistical appendix: [`statistical_appendix.md`](statistical_appendix.md).
+> Extended interview kit (2-min script, 3 STAR stories, 5 SQL questions, what went wrong): [`interview_kit.md`](interview_kit.md). Statistical appendix: [`statistical_appendix.md`](statistical_appendix.md).
 
 ## 30-second version
 > "Only about 1 in 10 interested businesses signs up with Olist. I analysed 8,000 leads and found that search brings about half the leads and over half the sign-ups, while social and email bring volume but convert much less. I also found two traps in the data: early months look weak because the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner, and that same effect inflates the sales-cycle length. My advice: protect search, review social and email quality (estimated 32 to 95 extra deals under 25%–75% gap closure), and fix lead-source tracking."

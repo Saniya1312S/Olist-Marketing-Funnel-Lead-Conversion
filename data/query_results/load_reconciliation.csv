@@ -1,0 +1,5 @@
+check_name,expected_val,actual_val,status
+mql_row_count_8000,8000,8000,PASS
+closed_deals_count_842,842,842,PASS
+unique_mql_ids_8000,8000,8000,PASS
+orphan_deals_zero,0,0,PASS

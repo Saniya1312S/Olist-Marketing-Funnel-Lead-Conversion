@@ -1,60 +1,62 @@
-# Interview Kit — Olist Marketing Funnel & Lead Conversion Analysis
+# Interview Kit — From Clicks to Customers: Funnel Conversion and Lead Drop-off Analytics
 
-> Prepared for Amazon-style Business Analyst interviews (Working Backwards, Dive Deep, Earn Trust, Input vs Output Metrics).
-
----
-
-## 1. 30-Second Pitch
-
-> "Only `10.5%` of Olist's `8,000` marketing leads become sellers, but headline numbers hide two data traps: the data suggests deal recording is incomplete before December 2017 (first deal `5 Dec 2017`), which artificially drags 2017 conversion to `3.0%` and inflates the sales cycle. Using the fair `Jan-May 2018` period (`13.0%` conversion, `12.5`-day median), Search drives `55%` of deals (`14.7%`), while Social (`6.3%`) and Email (`4.0%`) lag and Social takes nearly twice as long to close (`23` days). I recommended auditing Social/Email quality first and fixing `14.4%` unattributed tracking (`21.0%` conversion), estimating `32 to 95` additional deals under `25%–75%` gap closure, confirmed over `60–90` days."
+> **Real-world analogy:** Seller acquisition works like a B2B sales funnel—lead intake -> SDR qualification -> consultative closing—where Marketing owns lead quality and Sales owns speed-to-lead and Day-30 follow-up.
+>
+> **BI tool transferability:** The metric layer, DAX formulas, and page layouts in `powerbi/POWERBI_BUILD_GUIDE.md` transfer directly to Tableau or QuickSight (this repo implements Excel, an interactive HTML dashboard, and a Power BI spec).
 
 ---
 
-## 2. Two-Minute Story (STAR Format)
+## 1. Two-Minute Explanation Script (No Notes)
 
-- **Situation:** Olist relies on marketing leads (`MQLs`) to onboard marketplace sellers, yet only `842` of `8,000` leads convert and teams have limited ad budget and sales rep time.
-- **Task:** Identify which channels generate real seller sign-ups, set reliable sales-cycle timing for follow-up, and uncover any data distortions before recommending budget shifts.
-- **Action:**
-  1. Left-joined `8,000` MQLs and `842` closed deals in Python and MySQL 8 without deleting rows (preserving `60` blank origins as `not_provided` and isolating `1` negative-day deal from timing stats).
-  2. Built `21` SQL queries (`04` + `05` showcase with CTEs, window functions, recursive calendar spine, cohorts, percentiles), an Excel workbook (`6` native PivotTables, `6` charts, `Action_Matrix`, `Impact_Calculator`, `WBR_View`, and `22` automated checks), and a filterable HTML dashboard.
-  3. Caught two connected traps from the December 2017 recording start: `Jun-Dec 2017` looked artificially weak (`3.05%` vs `13.02%`) and inflated the all-months `90+` day tail (`17.8%` vs `13.2%` fair period, `48.5` mean days vs `35.7`). Also built a Channel Time-to-Result matrix showing `social` closes at median `23` days (`P75 = 64.5` days) vs `13` days for Search.
-- **Result (Estimated):** Recommended fixing lead-source tracking (`14.4%` fair leads converting at `21.0%`), auditing Social/Email qualification before adding spend, protecting Search while checking paid CAC, and setting a Day-30 follow-up cadence. Using a `25% / 50% / 75%` gap-closure model toward Search (`14.7%`), I estimated Social and Email improvements could add `32 / 63 / 95` deals (`+4.0% / +8.1% / +12.1%` over `781` fair deals), with first signal in `30` days (`70.6%` close `<= 30`d) and confirmation in `60–90` days.
+1. **Business problem:** Only `10.5%` of Olist's `8,000` leads (`842` deals) sign up as sellers, while budget and sales rep capacity are limited.
+2. **Data & validation:** I left-joined the `8,000` MQLs and `842` closed deals in Python and MySQL 8 without deleting rows (preserving `60` blank origins as `not_provided` and isolating `1` negative-day deal from timing stats), verified by `sql/08_validate_load.sql` (`4/4 PASS`) and `python/verify_numbers.py` (`32/32 PASS` from `data/raw/*.csv`).
+3. **Three key findings:** (1) Deal recording appears incomplete before December 2017 (first deal `5 Dec 2017`), making `Jun-Dec 2017` look like `3.0%` (`216`d median) vs the fair `Jan-May 2018` benchmark (`13.0%`, `12.5`d median, `70.6%` within 30 days); (2) Search drives `55.1%` of fair deals (`14.7%`), while `social` (`6.3%`, `23`d median) and `email` (`4.0%`) bring `24.5%` of all lost leads; (3) `14.4%` unattributed fair leads (`unknown` / `not_provided`) convert at `21.0%`.
+4. **Recommendation, estimate & pilot:** I proposed auditing `social`/`email` quality before adding spend (`R1`), enforcing mandatory UTM/source capture (`R3`), and setting a Day-30 follow-up pilot (`R4`). Using `25% / 50% / 75%` gap closure toward Search (`14.7%`), I estimated `social + email` improvements could yield `32 / 63 / 95` incremental deals (`+4.0% / +8.1% / +12.1%`), with first signal at `30` days and confirmation in `60–90` days (via a 50/50 SDR split test).
+5. **Next step:** Confirm pre-Dec 2017 and May 2018 logging with the data owner, and connect ad-spend data to evaluate `paid_search` CAC.
 
 ---
 
-## 3. Five Likely Follow-Up Questions & Model Answers
+## 2. Three STAR Stories
 
-1. **Q: Why did you call `Jan-May 2018` the "fair" benchmark instead of reporting `10.5%`?**
-   - **A:** Because the first `won_date` is `5 December 2017`, suggesting deal recording is incomplete before December 2017 (to be confirmed with the data owner). Consequently `Jun-Nov 2017` leads only appear as wins if they closed unusually late (median `216` days!), dragging overall conversion down to `10.5%` and inflating `90+`-day deals from `13.2%` to `17.8%`. Using `Jan-May 2018` (`13.0%`) compares like-for-like cohorts.
-2. **Q: `unknown` converts at `20.7%` in the fair period—should Marketing spend more on it?**
-   - **A:** No. `unknown` (`813` fair leads) and `not_provided` (`48` fair leads) are missing attribution tags, not a buyable channel. Because they deliver `23.2%` of fair deals (`181` of `781`), making UTM/source capture mandatory (`R3`) is the highest-confidence operational fix so Marketing knows which real channel deserves credit.
-3. **Q: How did you set the "days to first signal" and "days to confirm" without guessing?**
-   - **A:** Directly from the fair-period days-to-close distribution (`SQL A4` & `Action_Matrix`): `70.6%` of fair deals close within `30` days (`12.5`d median, `P75 = 38`d, `P90 = 111`d). For `social` specifically (`23`d median, `P75 = 64.5`d), `30` days gives a reliable early signal and `60–90` days captures `~75%+` of cohort conversions.
-4. **Q: Paid search converts at `14.8%` vs organic search `14.7%`. Should Olist double paid search budget?**
-   - **A:** Not until Finance/Marketing links ad spend. Conversion rate tells you volume per lead, not customer acquisition cost (`CAC`) or payback. `R2` explicitly states **"cost data needed"** before scaling paid search.
-5. **Q: What happened in May 2018 (`10.0%` conversion vs `13.5%–14.5%` in Jan–Apr)?**
-   - **A:** I tested whether channel mix caused it (`python/03_statistical_tests.py`): applying Jan–Apr channel rates to May's lead mix predicted `13.4%`, not `10.0%`. And SQL `A5` showed May stayed lower at day 30 (`7.1%`), day 60 (`7.8%`), and day 90 (`8.4%`), ruling out right-censoring alone. I flagged it as an open question for the data owner rather than inventing a story.
+### Story A — Dive Deep (Pre-December 2017 Recording Trap)
+- **Situation:** Headline conversion (`10.5%`) and `90+`-day cycle share (`17.8%`) made the funnel look sluggish and late-2017 marketing look broken (`3.0%`).
+- **Task:** Determine whether 2017 truly underperformed or if a data-coverage boundary caused both anomalies.
+- **Action:** Queried `MIN(won_day)` and monthly won deals (`sql/13_dive_deep.sql`, `sql/05` A7) and ran a fixed-window cohort close curve (`sql/05` A5).
+- **Result (Proposed):** Found the first deal was won on `5 Dec 2017`, meaning `Jun-Nov 2017` leads only appear if they closed late (`216`d median). Separated `Jan-May 2018` (`13.0%`, `12.5`d median, `13.2% > 90d`) as the fair benchmark and added a monthly completeness check in `sql/15_data_health.sql`.
 
----
+### Story B — Bias for Action (Time-to-Result Matrix & Exception Alerts)
+- **Situation:** Marketing lacked a channel-specific timeline for when campaign changes should show up in closed deals.
+- **Task:** Turn fair-period conversion and cycle-length distributions into an operational decision table and weekly exception alert.
+- **Action:** Built `Action_Matrix` (Time-to-Result percentiles per channel) and `Exceptions` (flagging channels `> 5` pts below `13.0%`) in `excel/Olist_Funnel_Dashboard.xlsx` via Excel COM without breaking the 6 native PivotTables.
+- **Result (Estimated):** Highlighted that `social` takes `23.0` median days (`P75 = 64.5`d) vs `13.0`d for Search, setting realistic `30`-day signal / `60–90`-day confirmation windows for `R1` (`+32 / +63 / +95` estimated deals).
 
-## 4. What Went Wrong / What I Would Do Differently
-
-1. **First-version PDF report lag:** The written Word/PDF report (`documents/`) covered findings 1–8 from v1 before the fair-period days-to-close audit and May 2018 mix check were added; I documented that gap openly rather than hiding it.
-2. **Power BI build deferred:** Focused on Excel PivotTables + interactive HTML first, leaving Power BI as a documented build guide (`powerbi/POWERBI_BUILD_GUIDE.md`) rather than half-building an unverified `.pbix`.
-3. **Observational & missing-stage limits:** With only MQL and Won stages (no SDR call logs or ad spend), I could measure *where* funnel differences occur but not *cost* or *which middle stage* drops `social` leads.
-
----
-
-## 5. Resume Bullets (Estimation & Pilot Framing)
-
-- Audited `8,000` marketing leads and `842` seller deals in Python, MySQL 8 (`21` queries), and Excel, uncovering a pre-December 2017 deal-recording gap that understated baseline conversion (`10.5%` vs `13.0%` fair period) and inflated `90+`-day cycle share (`17.8%` vs `13.2%`).
-- Built a Channel Action Matrix with Time-to-Result percentiles in Excel (`6` native PivotTables, `6` charts, `22` automated checks) and an interactive HTML dashboard, showing Search generates `55%` of deals (`14.7%`) while Social lags (`6.3%`, `23`-day median close) and `14.4%` unattributed leads convert at `21.0%`.
-- Estimated via a gap-closure model that fixing Social/Email qualification (`25%–75%` gap toward Search) could yield `32 to 95` incremental seller deals (`+4.0%` to `+12.1%`) over a 5-month intake cohort, validated via a `30`-day signal / `60–90`-day holdout design.
+### Story C — Ownership of Data Accuracy (Reconciliation Across 4 Tools)
+- **Situation:** Results lived across Python, MySQL 8, Excel (`6` PivotTables), and an HTML dashboard.
+- **Task:** Ensure zero drift between tools and protect the native PivotTables during Excel upgrades.
+- **Action:** Built `python/verify_numbers.py` recomputing `32` checks directly from `data/raw/*.csv`, extended Excel via COM (`Checks` `22/22 OK`), and audited every `R1`/`R4` formula (`31.5 / 63.0 / 94.5` coincidence documented).
+- **Result:** Reconciled `8,000` MQLs, `842` deals, and `5,998 / 781` fair-period counts across all tools.
 
 ---
 
-## 6. Amazon Leadership Principles Mapping
+## 3. Five Likely SQL Questions (with Repo References)
 
-1. **Dive Deep:** Refused to accept the `3.0%` 2017 conversion rate or `17.8%` slow-deal tail at face value; traced both to the `5 Dec 2017` first deal date, ran a cohort close curve (`SQL A5`), and ran a channel-mix counterfactual for the May 2018 dip (`10.0%` vs `13.4%` expected).
-2. **Earn Trust:** Framed December 2017 carefully (*"data suggests incomplete recording; to be confirmed with data owner"*), kept `unknown` separate from buyable channels, explicitly flagged `"cost data needed"` on paid search instead of inventing CAC, and kept `"Power BI: not built yet"` honest.
-3. **Insist on the Highest Standards:** Built a `22`-test self-reconciling `Checks` sheet in Excel (`GETPIVOTDATA` + `SUMIFS` + `Action_Matrix` checks) plus `verify_numbers.py` so every headline number reconciles across Python, SQL, Excel, and HTML.
+1. **Q: How did you join the tables without losing non-converted leads?**
+   - **A:** `sql/09_clean_staging.sql` (`LEFT JOIN raw_closed_deals ON m.mql_id = d.mql_id`) keeps all `8,000` MQLs, labels `60` blank origins as `not_provided`, and nulls `1` negative `days_to_close` row.
+2. **Q: Show a window function used for channel comparison.**
+   - **A:** `sql/05_sql_showcase_advanced.sql` (`A1`) uses `SUM() OVER ()` to compare each channel's share of leads vs share of deals (`social`: `16.9%` of leads vs `8.9%` of deals = `-8.0` pts).
+3. **Q: How did you check for duplicate or orphan keys on load?**
+   - **A:** `sql/08_validate_load.sql` verifies `COUNT(DISTINCT mql_id) = 8,000` and `0` orphan closed deals via `LEFT JOIN ... WHERE m.mql_id IS NULL`.
+4. **Q: How did you build the weekly WBR query?**
+   - **A:** `sql/11_wbr_metrics.sql` groups fair-period leads by Monday intake week and applies `LAG(conversion_pct) OVER (ORDER BY contact_week)` + a `ROWS BETWEEN 3 PRECEDING AND CURRENT ROW` trailing 4-week average.
+5. **Q: How did you prove the pre-Dec 2017 recording issue in SQL?**
+   - **A:** `sql/05_sql_showcase_advanced.sql` (`A7`, recursive date spine + running total) and `sql/13_dive_deep.sql` show `0` deals won before `2017-12-05`.
+
+---
+
+## 4. Resume Bullets & Honest Limitation
+
+- **Resume bullets:**
+  - Audited `8,000` marketing leads and `842` seller deals in Python, MySQL 8 (`32` queries across analysis & ETL), and Excel, uncovering a pre-December 2017 deal-recording gap that understated baseline conversion (`10.5%` vs `13.0%` fair) and inflated `90+`-day cycle share (`17.8%` vs `13.2%`).
+  - Built a Channel Action Matrix with Time-to-Result percentiles, a `Lead_Dropoff` view, and a `22`-check Excel workbook (`6` native PivotTables, `6` charts) plus an interactive HTML dashboard, showing Search generates `55%` of fair deals (`14.7%`) while Social lags (`6.3%`, `23`d median) and `14.4%` unattributed leads convert at `21.0%`.
+  - Estimated via a gap-closure model that fixing Social/Email qualification (`25%–75%` gap toward Search) could yield `32 to 95` incremental seller deals (`+4.0%` to `+12.1%`) over a 5-month cohort, validated via a `30`-day signal / `60–90`-day holdout design.
+- **Honest limitation:** Public Kaggle data has no ad spend, CAC, seller LTV, or middle-stage SDR logs, and no live pilot has been run yet; `R1`/`R3`/`R4` impact numbers are labelled estimates, and `paid_search` scaling explicitly requires cost data first.
