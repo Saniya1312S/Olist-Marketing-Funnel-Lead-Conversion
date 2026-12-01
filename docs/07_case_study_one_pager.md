@@ -21,6 +21,6 @@
 | The slow tail is partly a data artefact | 13.2% over 90 days in the fair period vs 17.8% for all months |
 | May 2018 dipped, and mix does not explain it | 10.0% vs 13.4% expected |
 
-**Recommendation and impact (illustrative, not a forecast).** Review social and email quality before adding budget. If those channels moved from about 6% to 8%, 10% or 12% in Jan-May 2018, that would be roughly 32, 60 or 88 extra deals on top of 781 (4%, 8% or 11% more). No cost data exists, so no ROI is calculated.
+**Recommendation and impact (estimate based on stated assumptions).** Review social and email quality before adding budget. Under `25% / 50% / 75%` gap closure toward Search (`14.7%`) in `Jan-May 2018` (`8.0% / 10.2% / 12.5%`), that is an estimated `32 / 63 / 95` extra deals on top of `781` (`+4.0% / +8.1% / +12.1%`, matching `32 / 60 / 88` at `8/10/12%`), with first signal in `30` days and confirmation in `60–90` days. No cost data exists, so no ROI is calculated.
 
 **Lesson.** Volume is not value, and a number is only as fair as the period behind it.

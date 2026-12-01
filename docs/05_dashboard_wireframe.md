@@ -26,7 +26,7 @@ There are two dashboards. The **Excel dashboard** is the main one (live formulas
 |  Notes, small-sample warning, "Data checks: ALL CHECKS PASS"                     |
 +----------------------------------------------------------------------------------+
 ```
-Other sheets: Insights (11 findings with live evidence), Analysis, PivotTables (6), Checks (18 tests), Master_Data, MQL_Data, Closed_Deals, Data_Notes.
+Other sheets: Insights (11 findings with live evidence), Analysis, Action_Matrix (channel action & Time-to-Result view), Impact_Calculator (Low/Base/High scenario model), WBR_View (input/output scorecard), PivotTables (6 native PivotTables), Checks (22 tests), Master_Data, MQL_Data, Closed_Deals, Data_Notes.
 
 ## B. Interactive HTML dashboard (`dashboard/olist_funnel_dashboard.html`)
 

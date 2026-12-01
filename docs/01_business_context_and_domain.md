@@ -82,3 +82,5 @@ Questions are written as decisions, not as simple queries.
 | CRM / Data team | Clean, complete tracking | List of tracking gaps (unknown source, missing stages) |
 | Leadership | Growth and efficiency | Headline conversion, opportunity sizing |
 | Sellers (end customers) | Smooth sign-up | Faster follow-up on slow deals |
+
+> See also: [`00_executive_narrative.md`](00_executive_narrative.md), [`08_recommendation_impact_plan.md`](08_recommendation_impact_plan.md), [`09_metrics_and_wbr_view.md`](09_metrics_and_wbr_view.md), and [`10_assumptions_and_decision_log.md`](10_assumptions_and_decision_log.md).

@@ -1,0 +1,8 @@
+metric_type,metric_name,baseline_value,unit,green_threshold,amber_threshold,red_threshold,owner
+Output,30-Day Cohort Conversion % (Fair Benchmark),9.18,%,>= 9.5%,7.5% - 9.4%,< 7.5%,Marketing & Sales Managers
+Output,Social + Email Fair Conversion %,5.72,%,>= 9.0%,6.5% - 8.9%,< 6.5%,Marketing Manager
+Output,Share Closed Within 30 Days % (Fair),70.6,%,>= 75.0%,65.0% - 74.9%,< 65.0%,Sales Manager
+Input,Unknown / Blank Source Lead Share %,14.4,%,<= 2.0%,2.1% - 5.0%,> 5.0%,Sales / BI Operations
+Input,Day-30 Open-Lead Follow-Up SLA %,0.0,%,>= 90.0%,75.0% - 89.9%,< 75.0%,Sales Manager
+Input,MQL Seller-Type & Segment Capture %,0.0,%,>= 95.0%,85.0% - 94.9%,< 85.0%,Sales Operations
+Input,Search Share of Fair-Period Leads %,48.6,%,>= 48.0%,40.0% - 47.9%,< 40.0%,Marketing Manager
