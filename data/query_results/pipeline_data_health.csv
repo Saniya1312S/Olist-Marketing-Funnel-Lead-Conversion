@@ -1,0 +1,5 @@
+check_name,actual_value,status
+total_mql_8000,8000,PASS
+total_deals_842,842,PASS
+zero_null_origins,0,PASS
+fair_deals_781,781,PASS

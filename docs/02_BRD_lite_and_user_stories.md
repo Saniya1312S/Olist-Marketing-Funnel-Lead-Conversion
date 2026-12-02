@@ -15,7 +15,7 @@
 | Data sources | Kaggle "Marketing Funnel by Olist": leads table and closed deals table |
 | Success criteria | (1) Numbers reconcile across Python, SQL and Excel. (2) A manager can answer "which channel converts best?" in under one minute from the dashboard. (3) Recommendations have an owner and a measure. |
 | Assumptions | A lead with no deal record is "not converted". Dates are in one time zone. |
-| Constraints | No cost data, no stage-by-stage tracking, deal recording starts Dec 2017 |
+| Constraints | No cost data, no stage-by-stage tracking, the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017) |
 
 ## 2. Functional requirements (FRD-lite)
 
@@ -34,18 +34,18 @@
 
 | ID | User story | Acceptance criteria |
 |---|---|---|
-| US-1 | As a **Marketing Manager**, I want conversion rate by channel, so that I can move budget to channels that produce sellers. | Each channel shows leads, deals and conversion rate. Search about 12%, social 5.6%, email 3.0% match the SQL result. |
+| US-1 | As a **Marketing Manager**, I want conversion rate by channel, so that I can review lead quality and follow-up (cost data needed before any budget change). | Each channel shows leads, deals and conversion rate. Search about 12%, social 5.6%, email 3.0% (all-period) match the SQL result. |
 | US-2 | As a **Marketing Manager**, I want to see volume AND value together, so that I do not reward channels that only bring crowds. | Chart shows lead count (bars) with conversion (line). Channels with a large share of leads but a small share of deals are visible. |
 | US-3 | As a **Sales Manager**, I want to know how long deals take, so that I can plan follow-ups. | Median (14 days), average (48.5 days) and the 90+ day share (about 18%) are shown. The note says only closed deals are measured. |
 | US-4 | As a **CRM Manager**, I want to know how many leads have no source, so that I can fix tracking. | The unknown or blank share (1,159, 14.5%, converting at 16.7%) is shown in the interactive dashboard note and on the Excel Insights sheet (finding 5). |
 | US-5 | As a **Leadership member**, I want a fair monthly trend, so that I do not draw wrong conclusions. | Months before Jan 2018 carry a warning about deal-recording coverage. |
-| US-6 | As an **Analyst reviewing the work**, I want proof the numbers are right, so that I can trust the dashboard. | Checks sheet reports ALL CHECKS PASS (18 tests). |
+| US-6 | As an **Analyst reviewing the work**, I want proof the numbers are right, so that I can trust the dashboard. | Checks sheet reports ALL CHECKS PASS (22 tests across base tables, PivotTables, Action_Matrix, Impact_Calculator, and WBR_View). |
 
 ## 4. Traceability: requirement to project file
 
 | Requirement | Where it is delivered |
 |---|---|
-| FR-1 to FR-5, FR-7 | `excel/Olist_Funnel_Dashboard.xlsx` (Dashboard + Insights sheets) |
+| FR-1 to FR-5, FR-7 | `excel/Olist_Funnel_Dashboard.xlsx` (Dashboard, Insights, Action_Matrix, Impact_Calculator, WBR_View) |
 | FR-8, US-4 | `dashboard/olist_funnel_dashboard.html` (period and channel filters) |
 | FR-6 | Checks sheet in the same workbook |
 | Numbers cross-check | `python/` notebooks, `sql/04_analysis_queries.sql`, `sql/05_sql_showcase_advanced.sql`, dashboard HTML |
