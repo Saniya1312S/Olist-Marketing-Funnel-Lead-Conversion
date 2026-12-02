@@ -2,11 +2,17 @@
 
 > **Real-world analogy:** Seller acquisition works like a B2B sales funnel—lead intake -> SDR qualification -> consultative closing—where Marketing owns lead quality and Sales owns speed-to-lead and Day-30 follow-up.
 >
-> **BI tool transferability:** The metric layer, DAX formulas, and page layouts in `powerbi/POWERBI_BUILD_GUIDE.md` transfer directly to Tableau or QuickSight (this repo implements Excel, an interactive HTML dashboard, and a Power BI spec).
+> **BI tool transferability:** This is an Excel-led project (`6` native PivotTables, `6` charts, `22` `Checks`) paired with an optional interactive HTML demo; the underlying star-style SQL views transfer cleanly to Tableau or QuickSight.
 
 ---
 
-## 1. Two-Minute Explanation Script (No Notes)
+## 1. 60-Second Spoken Pitch
+
+> Only `10.5%` of Olist's `8,000` leads (`842` deals) sign up as sellers, and naive totals hide a major reporting trap. Using Python, MySQL 8 SQL tested locally in SQLite, and a `16`-sheet Excel workbook with `6` native PivotTables, I audited all `8,000` leads and caught that the first closed deal appears on `5 December 2017`. Because earlier months miss wins, `Jan–May 2018` (`13.0%` conversion, `12.5`-day median close) is the fair benchmark. There, Search drives `55.1%` of wins (`14.74%`), while `social` and `email` convert at `5.72%` (`social` takes `23` median days), and `14.4%` of leads have no recorded source (`21.0%` conversion). I recommend fixing `social` and `email` qualification (`R1`, cost data needed before any budget move), making source tracking mandatory (`R3`), and adding a `30`-day follow-up routine (`R4`, speed-only). Closing half the `social + email` gap yields an estimated `63.0` extra deals, testable in a `30`-day signal / `60–90`-day SDR pilot.
+
+---
+
+## 2. Two-Minute Explanation Script (No Notes)
 
 1. **Business problem:** Only `10.5%` of Olist's `8,000` leads (`842` deals) sign up as sellers, while budget and sales rep capacity are limited.
 2. **Data & validation:** I left-joined the `8,000` MQLs and `842` closed deals in Python and MySQL 8 without deleting rows (preserving `60` blank origins as `not_provided` and isolating `1` negative-day deal from timing stats), verified by `sql/08_validate_load.sql` (`4/4 PASS`) and `python/verify_numbers.py` (`32/32 PASS` from `data/raw/*.csv`).
@@ -16,7 +22,17 @@
 
 ---
 
-## 2. Three STAR Stories
+## 3. Concepts in Plain Words (One-Page Quick Reference)
+
+- **95% Wilson confidence range:** A safe low-to-high band around a small channel's conversion rate. For `display` (`5` sign-ups in `75` fair leads = `6.7%`), the range is `2.9%` to `14.7%`, warning against deciding on small channels alone.
+- **Source not recorded:** Leads whose marketing origin is `'unknown'` or blank (`not_provided`). In `Jan–May 2018`, they are `14.4%` of leads (`861`) and convert at `21.0%`, hiding a quarter of seller wins.
+- **What a pilot is:** A `50/50` split test on incoming `social` and `email` leads comparing faster Day-30 SDR follow-up against standard handling.
+- **First sign vs confirmed:** "First sign" (`30` days, when `70.6%` of fair deals close) shows early direction; "confirmed" (`60–90` days) covers slower `social` (`P75 = 64.5`d) and `wolf` deals.
+- **Why estimates, not results:** Public Kaggle data has no ad spend, CAC, or live test, so `31.5 / 63.0 / 94.5` are labelled projections.
+
+---
+
+## 4. Three STAR Stories
 
 ### Story A — Dive Deep (Pre-December 2017 Recording Trap)
 - **Situation:** Headline conversion (`10.5%`) and `90+`-day cycle share (`17.8%`) made the funnel look sluggish and late-2017 marketing look broken (`3.0%`).

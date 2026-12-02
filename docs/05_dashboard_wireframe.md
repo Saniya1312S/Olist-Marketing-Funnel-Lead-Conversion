@@ -1,6 +1,6 @@
 # 05. Dashboard Wireframe and Reading Guide
 
-There are two dashboards. The **Excel dashboard** is the main one (live formulas, PivotTables, Checks sheet). The **interactive HTML dashboard** adds filters. A Power BI version is described in [`../powerbi/POWERBI_BUILD_GUIDE.md`](../powerbi/POWERBI_BUILD_GUIDE.md).
+There are two dashboards. The **Excel workbook** (`excel/Olist_Funnel_Dashboard.xlsx`, `15` sheets, `6` native PivotTables, `6` charts, `Checks` sheet) is the main business deliverable. The **interactive HTML dashboard** (`dashboard/olist_funnel_dashboard.html`) is an optional interactive demo.
 
 ## A. Excel dashboard (`excel/Olist_Funnel_Dashboard.xlsx`, sheet "Dashboard")
 

@@ -1,65 +1,28 @@
-# Statistical Appendix — Olist Marketing Funnel & Lead Conversion
+# Statistical Appendix — From Clicks to Customers
 
-All statistical tests below are produced by [`python/03_statistical_tests.py`](../python/03_statistical_tests.py) on `data/raw/olist_marketing_qualified_leads_dataset.csv` (`8,000` leads) and `data/raw/olist_closed_deals_dataset.csv` (`842` deals). Saved outputs live in `data/query_results/stat_channel_confidence_intervals.csv` and `data/query_results/stat_summary.txt`.
-
----
-
-## 1. Chi-Square & Cramér's V: Origin vs Sign-Up
-
-| Window | $\chi^2$ | dof | $p$-value | Cramér's $V$ | Cells < 5 expected | Interpretation |
-|---|---:|---:|---:|---:|---:|---|
-| All months (`8,000` leads) | `140.7` | `10` | `3.05e-25` | `0.13` | `0` | Channel and sign-up are linked; modest effect size |
-| Fair period (`Jan-May 2018`, `5,998` leads) | `138.8` | `10` | `7.57e-25` | `0.15` | `0` | Channel gap holds after removing incomplete 2017 logging |
+All confidence-range figures below are computed by [`python/03_statistical_tests.py`](../python/03_statistical_tests.py) from `data/raw/*.csv`. This project keeps **one** statistical method: the **95% Wilson confidence range** for small channels.
 
 ---
 
-## 2. Conversion Rate with 95% Wilson Confidence Intervals
+## Method Card: 95% Wilson Confidence Range
 
-Source: `data/query_results/stat_channel_confidence_intervals.csv`
+### 1. What It Is
+A 95% Wilson confidence range gives a realistic low-to-high band for a channel's conversion rate when lead counts are small.
 
-| Origin | All Leads | All Conv % (95% CI) | Fair Leads (`Jan-May 2018`) | Fair Conv % (95% CI) |
-|---|---:|---|---:|---|
-| `organic_search` | 2,296 | `11.8%` (`10.5%–13.2%`) | 1,736 | `14.7%` (`13.1%–16.4%`) |
-| `paid_search` | 1,586 | `12.3%` (`10.8%–14.0%`) | 1,182 | `14.8%` (`12.9%–16.9%`) |
-| `social` | 1,350 | `5.6%` (`4.5%–6.9%`) | 1,051 | `6.3%` (`5.0%–7.9%`) |
-| `unknown` | 1,099 | `16.3%` (`14.2%–18.6%`) | 813 | `20.7%` (`18.0%–23.6%`) |
-| `direct_traffic` | 499 | `11.2%` (`8.7%–14.3%`) | 380 | `14.2%` (`11.1%–18.1%`) |
-| `email` | 493 | `3.0%` (`1.9%–5.0%`) | 347 | `4.0%` (`2.4%–6.7%`) |
-| `referral` | 284 | `8.5%` (`5.7%–12.3%`) | 211 | `11.4%` (`7.8%–16.4%`) |
-| `other` | 150 | `2.7%` (`1.0%–6.7%`) | 114 | `3.5%` (`1.4%–8.7%`) |
-| `display` | 118 | `5.1%` (`2.4%–10.7%`) | 75 | `6.7%` (`2.9%–14.7%`) |
-| `other_publicities` | 65 | `4.6%` (`1.6%–12.7%`) | 41 | `7.3%` (`2.5%–19.4%`) |
-| `not_provided` | 60 | `23.3%` (`14.4%–35.4%`) | 48 | `27.1%` (`16.6%–41.0%`) |
+### 2. How It Works (with Worked Example)
+The Wilson formula widens the range when sample size is small and keeps bounds safely between `0%` and `100%`. In words: start with the observed conversion share, adjust slightly toward `50%` based on lead count, and add or subtract a margin scaled by `1.96` standard errors.
 
-### Headline Group Comparison: Search vs Social + Email
+- **Worked example (`display`, `not_provided`, and `other_publicities` in `Jan–May 2018`):**
+  - `display`: `5` sign-ups out of `75` fair-period leads = **`6.7%`**. Because `75` leads is small, the 95% Wilson range runs from **`2.9%` to `14.7%`** — do not decide on `display` alone.
+  - `not_provided`: `13` sign-ups out of `48` fair-period leads = **`27.1%`**, with a wide range of **`16.6%` to `41.0%`**.
+  - `other_publicities`: `3` sign-ups out of `41` fair-period leads = **`7.3%`**, with a wide range of **`2.5%` to `19.4%`**.
 
-| Window | Search (`organic + paid`) | Social + Email | 2x2 $\chi^2$ | $p$-value |
-|---|---|---|---|---|
-| All months | `466 / 3,882 = 12.0%` (`11.0%–13.1%`) | `90 / 1,843 = 4.9%` (`4.0%–6.0%`) | `72.3` | `1.88e-17` |
-| Fair period (`Jan-May 2018`) | `430 / 2,918 = 14.7%` (`13.5%–16.1%`) | `80 / 1,398 = 5.7%` (`4.6%–7.1%`) | `73.7` | `9.12e-18` |
+### 3. Why We Used It Here
+Small channels (`< 100` leads) swing wildly when 2 or 3 extra deals close. The Wilson range separates real channel gaps (`Search` `13.5%` to `16.1%` vs `Social + Email` `4.6%` to `7.1%`) from small-sample noise.
 
-Confidence intervals do not overlap in either window.
+### 4. What It Showed
+- Large groups (`Search` `2,918` fair leads at `14.7%` vs `Social + Email` `1,398` fair leads at `5.7%`) sit far apart without overlapping ranges.
+- Small channels (`display`, `not_provided`, `other_publicities`) carry wide ranges and are flagged `"read with caution"`.
 
----
-
-## 3. Days-to-Close Skew, Recording Bias & Behaviour Profiles
-
-- **All valid closed deals (`841` of `842`):** mean = `48.5` days, median = `14` days, skew = `2.29`, P25 = `5`, P75 = `55`, P90 = `162`. IQR fence = `130` days (`105` deals = `12.5%` slow outliers; kept as real deals).
-- **Period comparison:**
-  - `Jan-May 2018` (`780` deals): mean `35.7`, median `12.5`, closed within 30 days = `70.6%`, over 90 days = `13.2%`.
-  - `Jun-Dec 2017` (`61` deals): mean `212.2`, median `216.0`, closed within 30 days = `4.9%`, over 90 days = `77.0%`.
-- **Behaviour profile speed (`single profiles`):**
-  - `eagle` (`123` deals): median `10.0` days (mean `36.0`)
-  - `cat` (`406` deals): median `13.0` days (mean `40.8`)
-  - `shark` (`24` deals): median `13.5` days (mean `75.4`)
-  - `wolf` (`95` deals): median `36.0` days (mean `83.9`)
-  - **Mann-Whitney U (`wolf` vs `cat`):** $p = 6.7 \times 10^{-5}$.
-  - **Kruskal-Wallis (4 profiles):** $p = 4.9 \times 10^{-5}$.
-
----
-
-## 4. May 2018 Conversion Dip (Channel-Mix Check)
-
-- **Actual May 2018 conversion (`1,303` leads):** `10.0%` (`130 / 1,303`).
-- **Expected conversion applying Jan–Apr 2018 channel rates to May's mix:** `13.4%`.
-- **Conclusion:** Channel mix does not explain the May dip, and SQL cohort query `A5` shows May remained lower at day 30 (`7.1%`), day 60 (`7.8%`), and day 90 (`8.4%`).
+### 5. What It Does Not Tell Us
+A Wilson confidence range measures sample precision only; it does not separate channel quality from landing-page mix or missing ad-spend cost.
