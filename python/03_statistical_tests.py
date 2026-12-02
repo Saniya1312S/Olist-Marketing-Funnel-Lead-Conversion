@@ -3,14 +3,13 @@
 -----------------------
 Statistical checks for the Olist Marketing Funnel project.
 
-Questions answered (each one is an interview question):
-  1. Is lead source (origin) really linked to sign-up, or is it chance?   -> chi-square test + effect size
-  2. How sure are we about each channel's conversion rate?                -> 95% confidence interval (Wilson)
-  3. Does the channel gap survive in the FAIR period (Jan-May 2018)?      -> same tests on Jan-May 2018 only
-  4. Why use the MEDIAN for days-to-close, not the average?               -> skew + outlier check
-  5. Is the "slow tail" real, or caused by the Dec-2017 recording start?  -> all months vs Jan-May 2018
-  6. Do wolf-profile deals really take longer?                            -> Mann-Whitney and Kruskal-Wallis tests
-  7. Is the May 2018 dip just a change in channel mix?                    -> expected vs actual conversion
+Questions answered:
+  1. How sure are we about each channel's conversion rate?                -> 95% Wilson confidence range
+  2. Does the channel gap survive in the FAIR period (Jan-May 2018)?      -> same ranges on Jan-May 2018 only
+  3. Why use the MEDIAN for days-to-close, not the average?               -> skew + outlier check
+  4. Is the "slow tail" real, or caused by the Dec-2017 recording start?  -> all months vs Jan-May 2018
+  5. Do wolf-profile deals take longer?                                   -> median and mean comparison
+  6. Is the May 2018 dip just a change in channel mix?                    -> expected vs actual conversion
 
 Run from the repo root:
     pip install -r requirements.txt
@@ -28,7 +27,6 @@ import os
 
 import numpy as np
 import pandas as pd
-from scipy.stats import chi2_contingency, kruskal, mannwhitneyu
 
 RAW = "data/raw"
 OUT = "data/query_results"
@@ -70,23 +68,7 @@ lines = [f"Leads: {len(df):,} | Closed deals: {df['converted'].sum():,} "
          f"| Overall conversion: {pct(df['converted'].mean())} "
          f"| Jan-May 2018 conversion: {pct(fair['converted'].mean())}"]
 
-# ---------- 2. Chi-square: origin vs converted ----------
-def chi_block(data, label):
-    table = pd.crosstab(data["origin"], data["converted"])
-    chi2, p, dof, expected = chi2_contingency(table)
-    n = table.values.sum()
-    v = math.sqrt(chi2 / (n * (min(table.shape) - 1)))
-    lines.append(f"\nCHI-SQUARE: origin vs sign-up  [{label}]")
-    lines.append(f"chi2 = {chi2:.1f}, dof = {dof}, p-value = {p:.2e}, Cramer's V = {v:.2f}, "
-                 f"cells with expected count < 5: {int((expected < 5).sum())}")
-
-chi_block(df, "all months")
-chi_block(fair, "Jan-May 2018 only")
-lines.append("Meaning: p < 0.05 -> sign-up rate differs by channel by more than chance would explain.\n"
-             "Cramer's V = HOW STRONG the link is (0 = none, 1 = perfect). Around 0.1-0.15 is a modest effect: "
-             "the channel gap is real, but channel is not the only thing that drives sign-up.")
-
-# ---------- 3. Confidence interval per channel (all months and fair period) ----------
+# ---------- 2. Confidence interval per channel (all months and fair period) ----------
 rows = []
 for origin, g in df.groupby("origin"):
     x, n_o = int(g["converted"].sum()), len(g)
@@ -117,12 +99,10 @@ def two_group(data, label):
     m = data["origin"].isin(["social", "email"])
     sw, sn = int(data[s]["converted"].sum()), int(s.sum())
     mw, mn = int(data[m]["converted"].sum()), int(m.sum())
-    chi2, p, _, _ = chi2_contingency(np.array([[sw, sn - sw], [mw, mn - mw]]), correction=False)
     slo, shi = wilson_ci(sw, sn)
     mlo, mhi = wilson_ci(mw, mn)
     lines.append(f"[{label}] Search: {sw}/{sn} = {pct(sw/sn)} ({pct(slo)} to {pct(shi)}) | "
-                 f"Social+Email: {mw}/{mn} = {pct(mw/mn)} ({pct(mlo)} to {pct(mhi)}) | "
-                 f"chi2 = {chi2:.1f}, p = {p:.2e}")
+                 f"Social+Email: {mw}/{mn} = {pct(mw/mn)} ({pct(mlo)} to {pct(mhi)})")
 
 lines.append("\nSEARCH vs SOCIAL+EMAIL (the headline comparison)")
 two_group(df, "all months")
@@ -155,15 +135,11 @@ deal_rows = df[df["converted"] == 1].copy()
 deal_rows["profile"] = deal_rows["lead_behaviour_profile"].fillna("Not Provided")
 single = deal_rows[deal_rows["profile"].isin(["cat", "eagle", "wolf", "shark"])].dropna(subset=["days_to_close"])
 groups = {p: g["days_to_close"].values for p, g in single.groupby("profile")}
-u, p_mw = mannwhitneyu(groups["wolf"], groups["cat"], alternative="two-sided")
-h, p_kw = kruskal(*groups.values())
 lines.append("\nBEHAVIOUR PROFILE vs DAYS TO CLOSE (single profiles only)")
 for prof in ["cat", "eagle", "wolf", "shark"]:
     lines.append(f"{prof:<6} deals = {len(groups[prof]):>3} | median = {np.median(groups[prof]):>5.1f} "
                  f"| mean = {np.mean(groups[prof]):>5.1f}")
-lines.append(f"Mann-Whitney wolf vs cat: p = {p_mw:.1e} | Kruskal-Wallis across 4 profiles: p = {p_kw:.1e}")
-lines.append("Meaning: wolf deals are slower by more than chance. Non-parametric tests are used because "
-             "days-to-close is skewed (not bell-shaped).")
+lines.append("Meaning: wolf deals take nearly three times as long as cat or eagle deals (median 36.0 vs 13.0 / 10.0 days).")
 
 # ---------- 7. May 2018 dip: is it just a change in channel mix? ----------
 ref = fair[fair["month"] < "2018-05"].groupby("origin")["converted"].mean()

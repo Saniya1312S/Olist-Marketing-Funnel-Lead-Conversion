@@ -60,7 +60,7 @@ Questions are written as decisions, not as simple queries.
 | 3 | Are leads with an unknown source a problem or an opportunity? | SQL 04 Q05, README finding 4 |
 | 4 | When should sales follow up, and how slow is the slow tail really? | SQL 05 A4-A5, chart 7 |
 | 5 | Is the May 2018 drop caused by channel mix? | Stats script section 7, chart 8 |
-| 6 | Which behaviour profiles need an earlier follow-up? | SQL 05 A9, Mann-Whitney test |
+| 6 | Which behaviour profiles need an earlier follow-up? | SQL 05 A9, profile close-time medians |
 
 ## Business problem and measurable objectives
 
