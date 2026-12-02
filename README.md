@@ -4,7 +4,9 @@
 
 > Learning project built on a public Kaggle dataset. It is not work done for Olist.
 
-![Dashboard](documents/images/dashboard_header.png)
+![Excel Marketing Funnel Dashboard top banner showing eight headline KPIs, conversion funnel, and monthly cohort trend](documents/images/dashboard_header.png)
+
+**Figure 1. Excel Dashboard Header and Monthly Cohort Trend.** Displays `8,000` MQLs, `842` deals (`10.5%` all-month vs `13.0%` Jan–May 2018), `14.0` median days, a funnel bar chart, and monthly lead bars with ever-won (orange) and 30-day (green) lines. Supports `R5` (pre-Dec 2017 recording gap).
 
 **Tools:** MySQL 8 syntax (logic tested locally in SQLite; not executed on a MySQL 8 server — Colab Notebook 1 & local SQLite runner) | Python (pandas, NumPy, Matplotlib; SciPy in `03_statistical_tests.py`) | Excel (`6` native PivotTables, live formulas, `6` charts) | HTML/JavaScript dashboard | Jupyter/Colab
 
@@ -57,6 +59,8 @@ flowchart TD
     E3 --> A3["Action R4/R5: Use Jan-May 2018 & 30-day cohorts; Day-30 follow-up cadence"]
 ```
 
+*How to read this diagram: Follow top-to-bottom from the funnel problem box to its three causes, the dataset evidence below each cause, and the corresponding actions (`R1`–`R5`).*
+
 | Stakeholder | Decision Needed | Primary Artifact |
 |---|---|---|
 | **Marketing Manager** | Which channels to scale vs audit before increasing budget | `Action_Matrix`, `Lead_Dropoff`, `Exceptions` in Excel & HTML |
@@ -99,7 +103,9 @@ flowchart TD
 5. **Most deals close within 30 days, while `wolf` deals lag:** In the fair period, `70.6%` of closed deals win within `30` days (`12.5`d median, `13.2%` over `90` days), while `wolf`-profile deals take `36.0` median days vs `13.0` (`cat`) and `10.0` (`eagle`). **So what:** Day 30 is the natural review milestone (`~71%` signal captured), and `wolf` leads need a dedicated consultative track. **Action:** `R4`. **Confidence:** High (`780` valid fair deals; `95` `wolf` deals vs `406` `cat`).
 6. **May 2018 dip is not channel mix:** May 2018 (`1,303` leads) converted at `10.0%` versus `13.4%` expected from Jan–Apr channel rates, and remained lower at day 30 (`7.1%`), day 60 (`7.8%`), and day 90 (`8.4%`). **So what:** Something operational or logging-related changed in May; teams should verify with the data owner before extrapolating May downward. **Action:** `R5`. **Confidence:** High (`1,303` May leads checked against fixed 30/60/90-day curves).
 
-![Volume vs value](documents/images/chart5_volume_vs_value.png)
+![Grouped bar chart comparing each channel group's share of total leads against its share of total sign-ups](documents/images/chart5_volume_vs_value.png)
+
+**Figure 2. Lead Volume Share vs Seller Sign-Up Share by Channel Group.** Blue bars show `% of all leads` and orange bars show `% of all sign-ups` (all `8,000` leads). Search brings `48.5%` of leads and `55.3%` of deals, while Social + Email bring `23.0%` of leads for `10.7%` of deals. Supports `R1`, `R2`, and `R3`.
 
 **More findings (detail):**
 
@@ -127,17 +133,47 @@ All impact numbers below are **projected, estimates based on stated assumptions*
 
 ---
 
-## 8. Dashboards (Excel, HTML & Power BI Status)
+## 8. Dashboard Guide (Excel, HTML & Power BI)
 
-- **Excel Dashboard (`excel/Olist_Funnel_Dashboard.xlsx`):** `15` sheets including the original `9` sheets (`Dashboard` with 8 KPI cards and 6 charts, `Insights`, `Analysis`, `PivotTables` with **6 native PivotTables**, `Checks`, `Master_Data`, `MQL_Data`, `Closed_Deals`, `Data_Notes`) plus `6` decision sheets: **`Action_Matrix`** (Channel Action Matrix with Time-to-Result percentiles), **`Impact_Calculator`** (Low/Base/High scenario dropdown), **`WBR_View`**, **`Exceptions`**, **`Pilot_Scorecard`**, and **`Lead_Dropoff`**, audited by an extended **22-test `Checks` sheet**.
+- **Status:** **Excel:** built (`excel/Olist_Funnel_Dashboard.xlsx`, `15` sheets, `6` native PivotTables, `6` charts, `22/22` `OK` / `ALL CHECKS PASS`; `excel/dashboard_screenshot.png` captures the original `Dashboard` sheet before the `6` added decision sheets). **HTML:** built (`dashboard/olist_funnel_dashboard.html`). **Power BI:** **not built yet** (planned 4-page build guide in `powerbi/POWERBI_BUILD_GUIDE.md`).
+- **How to use it:** In the HTML dashboard, switch `PERIOD` from `All months` to `Jan-May 2018 (fair period)` first, then toggle `CHANNEL` pills to compare conversion and close speed. In Excel `Impact_Calculator`, change the blue scenario selector (`B5`: `Low / Base / High`) or gap-closure `%` cells (`B6:B8`) to recalculate `R1`, `R3`, and `R4` deal estimates.
 
-![Excel dashboard](excel/dashboard_screenshot.png)
+### Excel Workbook Guide (`excel/Olist_Funnel_Dashboard.xlsx`)
+Blue text on light-blue fill marks editable assumptions; `Impact_Calculator` uses a `Low / Base / High` scenario selector dropdown (`B5`).
 
-- **Interactive HTML Dashboard (`dashboard/olist_funnel_dashboard.html`):** Self-contained browser dashboard with period (`All months`, `Jan-May 2018`, `Jun-Dec 2017`) and channel filters updating 8 KPIs and 4 charts.
+| Sheet | Purpose | What to Look At |
+|---|---|---|
+| `Dashboard` | Executive KPI and visual overview | `8` KPI cards, `6` charts, channel & landing-page summary tables |
+| `Insights` | Business findings summary | Key funnel, channel, speed, and attribution takeaways |
+| `Analysis` | Core funnel & channel tables | Dynamic formulas summarizing lead origins, lead types, and segments |
+| `Action_Matrix` | Channel Action Matrix & Time-to-Result | Fair-period (`Jan-May 2018`) conversion vs `P25`/`P50`/`P75` close days |
+| `Impact_Calculator` | What-if scenario model | `R1` (`social+email` vs Search), `R3` attribution, `R4` Day-30 speed-only estimates |
+| `WBR_View` | Weekly business review view | Fair-period weekly cohort conversion and trailing trend |
+| `Exceptions` | Exception alert table | Channels sitting `>5` pts below `13.0%` benchmark |
+| `Pilot_Scorecard` | Day-30 SDR split-test tracker | Pilot metrics, signal (`30`d), confirm (`60–90`d), and stop-loss rules |
+| `Lead_Dropoff` | Non-converted lead analysis | `7,158` lost leads by channel and age (`>30`d / `>60`d / `>90`d) |
+| `PivotTables` | Interactive slice-and-dice | `6` native Excel PivotTables |
+| `Checks` | Automated reconciliation audit | `22` formula checks (`ALL CHECKS PASS`) |
+| `Master_Data`, `MQL_Data`, `Closed_Deals` | Underlying row-level data | `8,000` joined leads + raw MQL and closed-deal tables |
+| `Data_Notes` | Data caveats & definitions | Pre-Dec 2017 gap, `1` negative-day exclusion, and `R1`/`R4` non-overlap rule |
 
-![Interactive dashboard](documents/images/dashboard_interactive_preview.png)
+![Full-page Excel dashboard showing eight KPI cards, six funnel and channel charts, and summary tables](excel/dashboard_screenshot.png)
 
-- **Power BI:** **not built yet**; an expanded data model, DAX measures, and 4-page specification (including Recommendations & Impact and WBR View) live in [`powerbi/POWERBI_BUILD_GUIDE.md`](powerbi/POWERBI_BUILD_GUIDE.md).
+**Figure 3. Excel Dashboard Sheet Overview.** Shows the `Dashboard` sheet's `8` KPI cards, `6` charts (funnel, monthly cohort, origin conversion, lead type, days-to-close buckets, top segments), origin/landing-page tables, and `ALL CHECKS PASS` footer. Supports `R1`–`R5`. *Note: captures the original `Dashboard` tab; the `6` added decision sheets (`Action_Matrix`–`Lead_Dropoff`) do not have separate screenshots yet.*
+
+### Interactive HTML Dashboard (`dashboard/olist_funnel_dashboard.html`) & Planned Power BI (`powerbi/POWERBI_BUILD_GUIDE.md`)
+
+| Tool / Page | Business Question | Main KPIs / Visuals | Slicers / Inputs | Supports |
+|---|---|---|---|---|
+| **HTML: Single Interactive View** *(built)* | How do conversion and close speed change by period and channel? | `8` KPI cards (`5,998` fair leads, `781` deals, `13.0%`, `12.5`d median), `4` charts (channel bar, monthly trend, speed buckets, lead vs sign-up share) | `PERIOD` (`All`, `Jan-May 2018`, `Jun-Dec 2017`) & `CHANNEL` toggles | `R1`–`R5` |
+| **Power BI Page 1: Executive Overview** *(planned, not built)* | What is fair-period vs all-month funnel performance? | KPI cards, monthly cohort line, channel bar | Period & Origin slicers | `R5`, `R2` |
+| **Power BI Page 2: Channel & Speed** *(planned, not built)* | Which channels convert slowly or drop leads? | Volume vs conversion scatter, days-to-close percentiles | Channel & Lead Type | `R1`, `R4` |
+| **Power BI Page 3: Recommendations & Impact** *(planned, not built)* | What are `R1`/`R3`/`R4` projected impacts? | Gap-closure impact table + timeline | Scenario parameter | `R1`, `R3`, `R4` |
+| **Power BI Page 4: WBR View** *(planned, not built)* | Are 30-day cohort metrics and UTM capture healthy? | Weekly WBR trend + `unknown` share monitor | Contact week | `R3`, `R5` |
+
+![Interactive HTML dashboard filtered to Jan-May 2018 showing 5,998 leads, 13.0% conversion, and four interactive charts](documents/images/dashboard_interactive_preview.png)
+
+**Figure 4. Interactive HTML Dashboard (Fair-Period View).** Filtered to `Jan-May 2018`, showing `5,998` leads, `781` sign-ups (`13.0%`), `12.5`d median, `70.6%` closed in `<=30`d, channel bars (`avg 13.0%` dashed line), and May's dip to `10.0%`. Supports `R1`, `R3`, `R4`, and `R5`.
 
 ---
 

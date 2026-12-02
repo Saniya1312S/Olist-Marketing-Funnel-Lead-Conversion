@@ -20,6 +20,7 @@
 | **R3 attribution (`45.2 / 90.5 / 135.8`)** | `README.md`, `08`, `recommendations_impact_summary.csv` | `45.2 / 90.5 / 135.8` (`25%/50%/75%` of `181` fair deals) | **Checked, no change** (`0` hits of `10.0 to 30.0`) | Matches `861` `unknown+not_provided` fair leads (`181` deals) |
 | **Channel rates vs `data/raw`** | `README.md`, `docs/interview_kit.md` | `social` `6.3%` fair (`66/1,051`) vs `5.6%` all (`75/1,350`) | **Checked, no change** (all rates match `data/raw/*.csv`; `7.14%` is not in `data/raw`) | Window labels confirmed (`Jan-May 2018` vs all-period) |
 | **SQL execution & wording** | `README.md`, `sql/README.md`, `06_run_sql_pipeline_sqlite.py`, `01` | `"MySQL 8"`; `"reduced"` in `01` | Stated `"MySQL 8 syntax; logic tested locally in SQLite; not executed on a MySQL 8 server."`; `"reduced"` -> `"targeted to drop"` | Accurate execution scope & wording |
+| **Audit polish & image/dashboard guides** | `docs/interview_kit.md`, `README.md`, `sql/README.md` | Rounded `32/63/95` on L31 & L61 of `interview_kit.md`; bare image tags | Aligned `interview_kit.md` to `31.5 / 63.0 / 94.5`; added alt text, `4` captions, Dashboard/Excel/HTML/planned-Power BI guides, and Mermaid reading notes | Audit alignment & visual documentation |
 
 ---
 

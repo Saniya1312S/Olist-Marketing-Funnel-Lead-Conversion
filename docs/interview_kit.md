@@ -28,7 +28,7 @@
 - **Situation:** Marketing lacked a channel-specific timeline for when campaign changes should show up in closed deals.
 - **Task:** Turn fair-period conversion and cycle-length distributions into an operational decision table and weekly exception alert.
 - **Action:** Built `Action_Matrix` (Time-to-Result percentiles per channel) and `Exceptions` (flagging channels `> 5` pts below `13.0%`) in `excel/Olist_Funnel_Dashboard.xlsx` via Excel COM without breaking the 6 native PivotTables.
-- **Result (Estimated):** Highlighted that `social` takes `23.0` median days (`P75 = 64.5`d) vs `13.0`d for Search, setting realistic `30`-day signal / `60–90`-day confirmation windows for `R1` (`+32 / +63 / +95` estimated deals).
+- **Result (Estimated):** Highlighted that `social` takes `23.0` median days (`P75 = 64.5`d) vs `13.0`d for Search, setting realistic `30`-day signal / `60–90`-day confirmation windows for `R1` (`31.5 / 63.0 / 94.5` estimated extra deals).
 
 ### Story C — Ownership of Data Accuracy (Reconciliation Across 4 Tools)
 - **Situation:** Results lived across Python, MySQL 8, Excel (`6` PivotTables), and an HTML dashboard.
@@ -58,5 +58,5 @@
 - **Resume bullets:**
   - Audited `8,000` marketing leads and `842` seller deals in Python, MySQL 8 (`32` queries across analysis & ETL), and Excel, uncovering a pre-December 2017 deal-recording gap that understated baseline conversion (`10.5%` vs `13.0%` fair) and inflated `90+`-day cycle share (`17.8%` vs `13.2%`).
   - Built a Channel Action Matrix with Time-to-Result percentiles, a `Lead_Dropoff` view, and a `22`-check Excel workbook (`6` native PivotTables, `6` charts) plus an interactive HTML dashboard, showing Search generates `55%` of fair deals (`14.7%`) while Social lags (`6.3%`, `23`d median) and `14.4%` unattributed leads convert at `21.0%`.
-  - Estimated via a gap-closure model that fixing Social/Email qualification (`25%–75%` gap toward Search) could yield `32 to 95` incremental seller deals (`+4.0%` to `+12.1%`) over a 5-month cohort, validated via a `30`-day signal / `60–90`-day holdout design.
+  - Estimated via a gap-closure model that fixing Social/Email qualification (`25%–75%` gap toward Search) could yield `31.5 / 63.0 / 94.5` (estimate) extra seller deals (`+4.0%` to `+12.1%`) over a 5-month cohort, validated via a `30`-day signal / `60–90`-day holdout design.
 - **Honest limitation:** Public Kaggle data has no ad spend, CAC, seller LTV, or middle-stage SDR logs, and no live pilot has been run yet; `R1`/`R3`/`R4` impact numbers are labelled estimates, and `paid_search` scaling explicitly requires cost data first.

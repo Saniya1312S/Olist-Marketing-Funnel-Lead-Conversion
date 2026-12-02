@@ -12,6 +12,8 @@ flowchart LR
     E --> G["14_pilot_scorecard & 15_data_health"]
 ```
 
+*How to read this diagram: Follow left-to-right from raw MQL/deal CSVs (`06`–`07`), load checks (`08`), and staging cleanup (`09`) into the funnel mart (`10`) that feeds WBR, exceptions, and pilot scorecards (`11`–`15`).*
+
 | Script | Purpose |
 |---|---|
 | `01`–`05` (existing) | Original database setup, load, cleaning, 12 core queries, 9 showcase queries |
