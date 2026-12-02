@@ -100,6 +100,6 @@
 
 | ID | Recommendation & Owner | Problem Solved | Lever | Estimated Effect & Timeline |
 |---|---|---|---|---|
-| **R5** | Investigate May 2018 dip (`10.0%` vs `13.4%` expected) with data owner and adopt fixed 30-day cohort reporting (BI Team) | Naive all-period rate (`10.5%`) and late-2017 artifacts distort trends | Standardize `30`-day maturity cohort KPI in WBR (`sql/05` A5) | Prevents misallocation from truncated windows; confirm in `30` days |
+| **R5** | Investigate May 2018 dip (`10.0%` vs `13.4%` expected) with data owner and adopt fixed 30-day cohort reporting (BI Team) | Naive all-period rate (`10.5%`) and late-2017 artifacts distort trends | Standardise `30`-day maturity cohort KPI in WBR (`sql/05` A5) | Prevents misallocation from truncated windows; confirm in `30` days |
 | **R6** | Capture `lead_type` and `business_segment` at MQL intake (Sales Operations) | Currently logged only on `842` won deals, preventing segment conversion rates | Add 2 required intake fields at SDR qualification | Unlocks conversion rate by seller size/segment; `14–30` days post-release |
 | **R7** | Log MQLs assigned per SDR (`sdr_id`) alongside won deals (Sales Manager) | Currently only won deals show `sdr_id` (`4b339f95` has `140` deals), hiding rep conversion rates | Log `sdr_id` at lead assignment in CRM | Enables fair SDR coaching and workload balancing; `30` days post-release |
