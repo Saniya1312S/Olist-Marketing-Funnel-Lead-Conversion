@@ -1,9 +1,9 @@
 """
 06_run_sql_pipeline_sqlite.py
 -----------------------------
-Note: MySQL 8 is not running locally, so this script runs the equivalent
-SQL pipeline logic in SQLite directly from data/raw/*.csv and saves real
-outputs to data/query_results/, including:
+MySQL 8 syntax; logic tested locally in SQLite; not executed on a MySQL 8 server.
+This script runs the equivalent SQL pipeline logic in SQLite directly from
+data/raw/*.csv and saves real outputs to data/query_results/, including:
   - load_reconciliation.csv
   - pipeline_wbr_weekly.csv
   - pipeline_exceptions.csv

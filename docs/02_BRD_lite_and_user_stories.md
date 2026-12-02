@@ -34,7 +34,7 @@
 
 | ID | User story | Acceptance criteria |
 |---|---|---|
-| US-1 | As a **Marketing Manager**, I want conversion rate by channel, so that I can move budget to channels that produce sellers. | Each channel shows leads, deals and conversion rate. Search about 12%, social 5.6%, email 3.0% match the SQL result. |
+| US-1 | As a **Marketing Manager**, I want conversion rate by channel, so that I can review lead quality and follow-up (cost data needed before any budget change). | Each channel shows leads, deals and conversion rate. Search about 12%, social 5.6%, email 3.0% (all-period) match the SQL result. |
 | US-2 | As a **Marketing Manager**, I want to see volume AND value together, so that I do not reward channels that only bring crowds. | Chart shows lead count (bars) with conversion (line). Channels with a large share of leads but a small share of deals are visible. |
 | US-3 | As a **Sales Manager**, I want to know how long deals take, so that I can plan follow-ups. | Median (14 days), average (48.5 days) and the 90+ day share (about 18%) are shown. The note says only closed deals are measured. |
 | US-4 | As a **CRM Manager**, I want to know how many leads have no source, so that I can fix tracking. | The unknown or blank share (1,159, 14.5%, converting at 16.7%) is shown in the interactive dashboard note and on the Excel Insights sheet (finding 5). |

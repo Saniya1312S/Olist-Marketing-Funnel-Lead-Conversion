@@ -1,6 +1,6 @@
 # SQL Data Pipeline — From Clicks to Customers
 
-Plain-English ETL and monitoring flow from raw Kaggle CSVs to WBR, exceptions, and pilot scorecards (`MySQL 8` syntax; `python/06_run_sql_pipeline_sqlite.py` runs equivalent checks locally in SQLite and saves outputs to `data/query_results/`).
+Plain-English ETL and monitoring flow from raw Kaggle CSVs to WBR, exceptions, and pilot scorecards (MySQL 8 syntax; logic tested locally in SQLite; not executed on a MySQL 8 server — `python/06_run_sql_pipeline_sqlite.py` saves outputs to `data/query_results/`).
 
 ```mermaid
 flowchart LR

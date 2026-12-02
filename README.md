@@ -6,7 +6,7 @@
 
 ![Dashboard](documents/images/dashboard_header.png)
 
-**Tools:** MySQL 8 (SQLite in Colab Notebook 1 & local SQLite runner) | Python (pandas, NumPy, Matplotlib; SciPy in `03_statistical_tests.py`) | Excel (`6` native PivotTables, live formulas, `6` charts) | HTML/JavaScript dashboard | Jupyter/Colab
+**Tools:** MySQL 8 syntax (logic tested locally in SQLite; not executed on a MySQL 8 server — Colab Notebook 1 & local SQLite runner) | Python (pandas, NumPy, Matplotlib; SciPy in `03_statistical_tests.py`) | Excel (`6` native PivotTables, live formulas, `6` charts) | HTML/JavaScript dashboard | Jupyter/Colab
 
 ## Table of Contents
 1. [Executive Summary](#1-executive-summary)
@@ -84,7 +84,7 @@ flowchart TD
 
 1. **Audit & join without row deletion:** Built `lead_master.csv` (`8,000` rows) in Python and SQL (`01`–`03`), preserving `not_provided` and isolating `1` negative-day row.
 2. **Isolate the fair benchmark (`Jan-May 2018`):** Separated the `5,998` leads (`781` deals, `13.0%`) from `Jun-Dec 2017` (`2,002` leads, `61` deals, `3.0%`).
-3. **Structured SQL pipeline & 21 analytical queries (MySQL 8):** [`sql/README.md`](sql/README.md) documents `06_setup.sql` through `99_run_all.sql` (`raw -> staging -> mart -> WBR/exceptions/pilot/data_health`) alongside `04` (12 queries) and `05` (9 showcase queries). *(Notebook 1 runs equivalent SQLite queries in Colab; `python/06_run_sql_pipeline_sqlite.py` runs the ETL/WBR/drop-off checks locally in SQLite and saves `load_reconciliation.csv`.)*
+3. **Structured SQL pipeline & 21 analytical queries (MySQL 8 syntax; logic tested locally in SQLite; not executed on a MySQL 8 server):** [`sql/README.md`](sql/README.md) documents `06_setup.sql` through `99_run_all.sql` (`raw -> staging -> mart -> WBR/exceptions/pilot/data_health`) alongside `04` (12 queries) and `05` (9 showcase queries). *(Notebook 1 runs equivalent SQLite queries in Colab; `python/06_run_sql_pipeline_sqlite.py` runs the ETL/WBR/drop-off checks locally in SQLite and saves `load_reconciliation.csv`.)*
 4. **Check statistical confidence & counterfactuals:** Tested channel gaps and May 2018 mix in [`python/03_statistical_tests.py`](python/03_statistical_tests.py) (full test tables moved to [`docs/statistical_appendix.md`](docs/statistical_appendix.md)).
 5. **Build decision tools:** Extended `excel/Olist_Funnel_Dashboard.xlsx` with `Action_Matrix`, `Impact_Calculator`, `WBR_View`, `Exceptions`, `Pilot_Scorecard`, and `Lead_Dropoff`, alongside the HTML dashboard and BA documents.
 
@@ -119,7 +119,7 @@ All impact numbers below are **projected, estimates based on stated assumptions*
 
 | ID | Recommendation (Owner) | Fair Baseline | Projected Impact (Low / Base / High, est.) | First Signal / Confirm | Cost Note |
 |---|---|---|---|---|---|
-| **R1** | Audit `social` & `email` quality/follow-up before adding budget (Marketing + Sales) | `80` deals / `1,398` leads (`5.7%`) vs Search `14.7%` | `+31.5` (`+4.0%`) / `+63.0` (`+8.1%`) / `+94.5` (`+12.1%`) extra deals (`8.0/10.2/12.5%`), **estimate** | `30`d / `60–90`d | Cost data needed before spend shifts |
+| **R1** | Audit `social` & `email` lead quality and follow-up (Marketing + Sales) | `80` deals / `1,398` leads (`5.72%`) vs Search `14.74%` (`9.01 pp` gap) | `+31.5` (`+4.0%`) / `+63.0` (`+8.1%`) / `+94.5` (`+12.1%`) extra deals (`7.98/10.23/12.48%`), **estimate** | `30`d / `60–90`d | **Cost data needed before any budget change** |
 | **R2** | Protect Search & check paid CAC before scaling (Marketing Mgr) | `430` deals / `2,918` leads (`14.7%`; `55.1%` of wins) | Preserves core `55%` deal supply | `14`d / `47–60`d | **Cost data needed** (paid search CAC) |
 | **R3** | Make lead-source capture mandatory (Sales / BI Ops) | `861` unattributed fair leads (`181` deals, `14.4%`) | `45.2 / 90.5 / 135.8` deals properly attributed, **estimate** | `14`d / `30`d | Form/CRM config only |
 | **R4** | Day-30 follow-up cadence & `wolf` / `90+`d track (Sales Mgr) | `126` fair deals in `31–90`d (`70.6%` <=30d) | **Speed only (not extra deals):** `31.5 / 63.0 / 94.5` deals closed `<=30d` sooner (`74.7%->82.8%`), **estimate** | `30`d / `60–90`d | Rep cost needed for win-rate lift |

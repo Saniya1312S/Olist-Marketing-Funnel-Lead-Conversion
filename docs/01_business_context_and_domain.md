@@ -70,7 +70,7 @@ Questions are written as decisions, not as simple queries.
 |---|---|---|
 | 1 | Decide which channels deserve more budget and which need review | A ranked channel table with conversion rate and a confidence range |
 | 2 | Shorten and plan the sales follow-up | Know the median and the slow-deal share, so follow-up timing is set |
-| 3 | Fix the visibility gap in lead tracking | Unknown-source leads (14.5%) reduced next quarter. They convert at 16.7%, so the hidden source is valuable |
+| 3 | Fix the visibility gap in lead tracking | Unknown-source leads (14.5%) targeted to drop next quarter. They convert at 16.7%, so the hidden source is valuable |
 | 4 | Make month-to-month comparison fair | A fixed-window metric that does not reward old months |
 
 ## Stakeholders

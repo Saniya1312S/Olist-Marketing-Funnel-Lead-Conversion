@@ -16,6 +16,10 @@
 | **Public wording & title** | `README.md`, `00`, `06`, `interview_kit.md`, HTML, Notebooks, Excel | Contained company-specific framing & LP labels | Renamed to `"From Clicks to Customers: Funnel Conversion and Lead Drop-off Analytics"` + `"Decision this supports: ..."` and removed company-specific labels | Public portfolio alignment |
 | **Dec 2017 recording wording** | `README.md`, `olist_funnel_dashboard.html`, `docs/` | `"deal recording starts Dec 2017"` | `"the data suggests deal recording is incomplete before December 2017 (first deal 5 Dec 2017); to be confirmed with the data owner"` | Phase 0 accuracy standard |
 | **Independent verification** | `python/verify_numbers.py` | Read `lead_master.csv` | Recomputes all `32` checks directly from `data/raw/*.csv`, naming source file on every `PASS`/`FAIL` | Independent source verification |
+| **R1 formula (`social+email` vs Search)** | `README.md`, `08_recommendation_impact_plan.md`, `interview_kit.md` | Rounded `32 / 63 / 95` in `interview_kit.md` | **Checked & aligned:** `1,398` (`social+email` `5.72%`) vs Search `2,918` (`14.74%`), `9.01 pp` gap -> `31.5 / 63.0 / 94.5` across all docs; wrote `"cost data needed before any budget change"` | Exact `Jan-May 2018` pooled Search gap formula |
+| **R3 attribution (`45.2 / 90.5 / 135.8`)** | `README.md`, `08`, `recommendations_impact_summary.csv` | `45.2 / 90.5 / 135.8` (`25%/50%/75%` of `181` fair deals) | **Checked, no change** (`0` hits of `10.0 to 30.0`) | Matches `861` `unknown+not_provided` fair leads (`181` deals) |
+| **Channel rates vs `data/raw`** | `README.md`, `docs/interview_kit.md` | `social` `6.3%` fair (`66/1,051`) vs `5.6%` all (`75/1,350`) | **Checked, no change** (all rates match `data/raw/*.csv`; `7.14%` is not in `data/raw`) | Window labels confirmed (`Jan-May 2018` vs all-period) |
+| **SQL execution & wording** | `README.md`, `sql/README.md`, `06_run_sql_pipeline_sqlite.py`, `01` | `"MySQL 8"`; `"reduced"` in `01` | Stated `"MySQL 8 syntax; logic tested locally in SQLite; not executed on a MySQL 8 server."`; `"reduced"` -> `"targeted to drop"` | Accurate execution scope & wording |
 
 ---
 
