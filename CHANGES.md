@@ -59,8 +59,13 @@
 ## 7. Clarity & Interview-Readiness Upgrade
 - Rewrote `README.md` (`134` lines) with a `149`-word 60-Second Project Pitch, 5-level Problem-to-Result Tree, `Why These Tools`, plain-English Findings, 3 Recommendation cards + Timeline, Glossary, and 4-group Excel sheet map.
 - Made the repo purely Excel-led: removed `powerbi/` (`git rm -r powerbi`), removed Power BI mentions across docs/HTML/README, kept `dashboard/olist_funnel_dashboard.html` as an optional demo in the repo map, and defined `"Source not recorded"`.
-- Removed chi-square, Cramer's V, Mann-Whitney, Kruskal-Wallis, and p-value tests from Python (`03_statistical_tests.py`), Notebook 2, and docs; kept **95% Wilson confidence range** with a 1-page Method Card in `docs/statistical_appendix.md`.
+- Removed unneeded statistical tests from Python (`03_statistical_tests.py`), Notebook 2, and docs; kept **a likely range (the 95% Wilson range)** with a 1-page Method Card in `docs/statistical_appendix.md`.
 - Added `Start_Here` sheet (with `Dashboard` first) and 4-group tab colours to `excel/Olist_Funnel_Dashboard.xlsx` via Excel COM (`16` sheets, `6` native PivotTables, `6` charts, `0` formula errors, `22/22 OK`).
+
+## 8. Final Polish
+- Removed leftover `powerbi/POWERBI_BUILD_GUIDE.md` from `main` (`git rm -r powerbi`).
+- Rewrote `README.md` (`150` visible lines) with `<details>` collapsible reference blocks, moved `excel/dashboard_screenshot.png` as the hero image right after `At a Glance`, bolded one main number per finding, and removed backticks from plain numbers/abbreviations.
+- Upgraded `docs/statistical_appendix.md` naming (`a likely range (the 95% Wilson range)`) and `docs/interview_kit.md` to the full 12-section kit.
 
 ## Manual: re-export
 - `excel/dashboard_screenshot.png`: Captures the original `Dashboard` sheet before `Start_Here` and the `6` added decision sheets (`Action_Matrix`–`Lead_Dropoff`). Refresh if you want all tabs reflected.
