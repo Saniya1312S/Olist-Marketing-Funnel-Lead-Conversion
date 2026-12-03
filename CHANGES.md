@@ -1,7 +1,7 @@
 # Changes Log — Business Analyst Upgrade (`Olist-Marketing-Funnel-Lead-Conversion`)
 
 ## 1. GitHub About & Topics (Paste in Repo Settings)
-- **About:** `Marketing funnel and lead drop-off analytics on 8,000 Olist seller leads using MySQL 8, Python, Excel (6 native PivotTables), and an interactive HTML dashboard.`
+- **About:** `Excel-led marketing funnel and lead drop-off analytics on 8,000 Olist seller leads (6 native PivotTables, Python, MySQL 8 syntax tested in SQLite, and an optional HTML demo).`
 - **Topics:** `business-analytics`, `marketing-funnel`, `sql-pipeline`, `excel-dashboard`, `lead-conversion`
 
 ---
@@ -44,12 +44,24 @@
 ---
 
 ## 5. What Could Not Be Fixed Autonomously
-- **Power BI `.pbix`:** No `.pbix` exists (`Power BI: not built yet`).
-- **Word/PDF Report (`documents/Olist_Funnel_Project_Report.*`):** Untouched from v1 (covers findings 1–8); needs manual re-export if updated to the new title `"From Clicks to Customers: Funnel Conversion and Lead Drop-off Analytics"`.
+- **Power BI removal:** Removed `powerbi/` (`git rm -r powerbi`) in the Clarity pass so the repo is purely Excel-led (`6` PivotTables, `6` charts, `Start_Here` + group tab colours).
+- **Word/PDF Report (`documents/Olist_Funnel_Project_Report.*`):** Untouched from v1 (covers findings 1–8 and removed statistical tests); needs manual re-export to match the new title and Excel-led framing.
 
 ---
 
 ## 6. What Saniya Must Do Manually
-1. **Verify extended Excel workbook visually:** Open `excel/Olist_Funnel_Dashboard.xlsx`, confirm `22/22` `Checks` show `OK` (`ALL CHECKS PASS`), and optionally refresh `excel/dashboard_screenshot.png`.
+1. **Verify extended Excel workbook visually:** Open `excel/Olist_Funnel_Dashboard.xlsx`, confirm `22/22` `Checks` show `OK` (`ALL CHECKS PASS`), and optionally refresh `excel/dashboard_screenshot.png` to include `Start_Here` and the `6` added decision sheets.
 2. **Confirm pre-Dec 2017 & May 2018 data questions** with data owner, and link ad-spend / CAC data before scaling `paid_search`.
-3. **(Optional) Build Power BI Desktop file** using [`powerbi/POWERBI_BUILD_GUIDE.md`](powerbi/POWERBI_BUILD_GUIDE.md) and/or re-export `documents/Olist_Funnel_Project_Report.*` with the new title.
+3. **Re-export `documents/Olist_Funnel_Project_Report.*`** with the updated title and without removed statistical tests.
+
+---
+
+## 7. Clarity & Interview-Readiness Upgrade
+- Rewrote `README.md` (`134` lines) with a `149`-word 60-Second Project Pitch, 5-level Problem-to-Result Tree, `Why These Tools`, plain-English Findings, 3 Recommendation cards + Timeline, Glossary, and 4-group Excel sheet map.
+- Made the repo purely Excel-led: removed `powerbi/` (`git rm -r powerbi`), removed Power BI mentions across docs/HTML/README, kept `dashboard/olist_funnel_dashboard.html` as an optional demo in the repo map, and defined `"Source not recorded"`.
+- Removed chi-square, Cramer's V, Mann-Whitney, Kruskal-Wallis, and p-value tests from Python (`03_statistical_tests.py`), Notebook 2, and docs; kept **95% Wilson confidence range** with a 1-page Method Card in `docs/statistical_appendix.md`.
+- Added `Start_Here` sheet (with `Dashboard` first) and 4-group tab colours to `excel/Olist_Funnel_Dashboard.xlsx` via Excel COM (`16` sheets, `6` native PivotTables, `6` charts, `0` formula errors, `22/22 OK`).
+
+## Manual: re-export
+- `excel/dashboard_screenshot.png`: Captures the original `Dashboard` sheet before `Start_Here` and the `6` added decision sheets (`Action_Matrix`–`Lead_Dropoff`). Refresh if you want all tabs reflected.
+- `documents/Olist_Funnel_Project_Report.*` (DOCX/PDF): Re-export with the updated title `"From Clicks to Customers: Funnel Conversion and Lead Drop-off Analytics"` and without removed statistical tests.

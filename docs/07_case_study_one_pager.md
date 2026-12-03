@@ -8,7 +8,7 @@
 1. Checked and joined two tables (no rows deleted, blanks labelled).
 2. Built one row per lead in Python and a SQL view (`lead_master`).
 3. Compared channels by volume and by value, then repeated the comparison on the fair period (Jan-May 2018).
-4. Tested the gaps with chi-square, Wilson confidence intervals and Mann-Whitney.
+4. Checked small-channel uncertainty with 95% Wilson confidence ranges and compared profile close-time medians.
 5. Built an Excel dashboard with a self-checking sheet and an interactive filter dashboard.
 
 **Result.**

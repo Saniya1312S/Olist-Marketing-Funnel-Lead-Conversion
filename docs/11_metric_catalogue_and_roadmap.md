@@ -29,5 +29,5 @@
 | Phase | Milestones | Owner | Dependencies | Key Risk |
 |---|---|---|---|---|
 | **Days 1–30** | Deploy mandatory UTM/source capture (`R3`); confirm Dec 2017 & May 2018 logging with data owner (`R5`); launch `WBR_View` & `Exceptions`. | Sales/BI Ops + BI Team | Web form & CRM deploy | Form abandonment if dropdown is visible (use hidden fields) |
-| **Days 31–60** | Launch `social` + `email` qualification audit (`R1`) and Day-30 follow-up pilot (`R4`); link Google/Meta ad spend for CAC (`R2`). | Marketing + Sales Mgrs | Finance/ad-platform export | Teams optimizing raw MQL count over 30d deals |
+| **Days 31–60** | Launch `social` + `email` qualification audit (`R1`) and Day-30 follow-up pilot (`R4`); link Google/Meta ad spend for CAC (`R2`). | Marketing + Sales Mgrs | Finance/ad-platform export | Teams optimising raw MQL count over 30d deals |
 | **Days 61–90** | Read out `60–90`d confirmation on `R1` & `R4` pilots; enforce `R6`/`R7` intake fields; scale winning qualification rules. | Sales Ops + Leadership | 60d mature cohort data | Right-censoring on latest cohort |
